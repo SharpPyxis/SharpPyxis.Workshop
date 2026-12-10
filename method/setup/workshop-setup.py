@@ -481,6 +481,27 @@ def declare_node(text: str, node: str, declared: list, repository: bool, report:
     return text
 
 
+def checked_words(config: dict, report: Report) -> dict:
+    """The three words of a node's skeleton that the lint reads, taken from the workshop's own
+    declaration: the status of its todo's `[SETUP]`, and the two rows of its card.
+
+    A workshop is born with the method's English and its `lint.toml` in the same language, so the
+    two agree; a node is born into a workshop that may have translated its vocabulary since, and a
+    skeleton written in the template's words then fails the lint on its first run. Measured on a
+    framing written in French, at the birth of every node. The prose around them stays as shipped:
+    the `[SETUP]` is written to be deleted, and these three words are the ones a check reads.
+
+    The status is the FIRST declared — the template's `lint.toml` says so beside `statuses`."""
+    statuses = config.get("todo", {}).get("statuses") or ["active"]
+    rows = config.get("nodes", {}).get("card_rows") or ["State", "Open when"]
+    if len(rows) != 2:
+        report.refuse("[nodes] card_rows must name exactly two rows, the card's state and its trigger — found %d." % len(rows))
+    words = {"STATUS": statuses[0], "STATE_ROW": rows[0], "OPEN_WHEN_ROW": rows[1]}
+    if (statuses[0], rows[0], rows[1]) != ("active", "State", "Open when"):
+        report.note("skeleton written in this workshop's words: status « %s », card rows « %s » / « %s »" % (statuses[0], rows[0], rows[1]))
+    return words
+
+
 def add_node(corpus: Corpus, name: str, node: str, with_repository: bool, report: Report) -> int:
     """A node is added to an EXISTING workshop — the reverse of the rule that bounds creation, and
     for the same reason: the folder is inside a framing that already has a session, so no author
@@ -511,15 +532,19 @@ def add_node(corpus: Corpus, name: str, node: str, with_repository: bool, report
             )
     config_text = config_path.read_text(encoding="utf-8")
     try:
-        declared = list(tomllib.loads(config_text).get("nodes", {}).get("names", []))
+        config = tomllib.loads(config_text)
     except tomllib.TOMLDecodeError as error:
         report.refuse("%s does not parse: %s" % (config_path, error))
+    declared = list(config.get("nodes", {}).get("names", []))
     if node in declared:
         report.refuse("« %s » is already declared in [nodes] names of %s." % (node, config_path))
     if index.is_file() and re.search(r"^## `%s/`" % re.escape(node), index.read_text(encoding="utf-8"), re.M):
         report.refuse("nodes.md already carries a card for « %s »." % node)
 
-    values = {"WORKSHOP": name, "NODE": node, "DATE": date.today().isoformat()}
+    values = dict(
+        {"WORKSHOP": name, "NODE": node, "DATE": date.today().isoformat()},
+        **checked_words(config, report),
+    )
     templates = corpus.method / "templates"
     print("workshop  %s" % workshop)
     print("node      %s" % node_dir)

@@ -4,7 +4,7 @@
 
 ## [SETUP] The decisions the installer did not take
 
-> status: active
+> status: {{STATUS}}
 
 This piece of work is the accompanying note, not content. It is written to be **deleted** —
 when its last item closes, the whole section leaves the todo.

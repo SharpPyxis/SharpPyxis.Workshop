@@ -2,5 +2,5 @@
 
 | | |
 | --- | --- |
-| State | born {{DATE}}; `[SETUP]` open |
-| Open when | the work touches … — one situation, decidable before anything is opened |
+| {{STATE_ROW}} | born {{DATE}}; `[SETUP]` open |
+| {{OPEN_WHEN_ROW}} | the work touches … — one situation, decidable before anything is opened |

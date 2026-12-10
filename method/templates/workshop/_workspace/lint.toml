@@ -68,6 +68,8 @@ instance_files = {{INSTANCE_FILES}}
 files = ["todo.md"]
 # Closed vocabulary. A workshop writing its framing in another language translates these three
 # values and changes nothing else — the lint compares against what is declared here.
+# The FIRST is the status a new piece of work opens with: the installer writes it into the
+# [SETUP] of every node it adds, so a translated vocabulary keeps its active status first.
 statuses = ["active", "on hold", "blocked"]
 item_prefixes = ["⬜", "⚠", "❓", "💡"]
 # ✅ is a transition, not a resting state: an item left checked in the todo is one nobody moved

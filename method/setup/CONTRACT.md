@@ -190,6 +190,14 @@ root's `lint.toml`: the name added to `[nodes] names`, and when a repository is 
 `[nodes.<name>]` table and its entry in `[workshop] repositories`. Optionally the node's **code
 repository**, named after it, initialised like any other.
 
+⚠ **The words the lint reads are the workshop's, not the template's.** A workshop is born with its
+templates and its `lint.toml` in one language, so the two agree; a node is born into a workshop that
+may have translated its vocabulary since. Three words of the skeleton are checked — the status of the
+`[SETUP]`, and the two rows of the card — and each is taken from the root's declaration: the **first**
+of `[todo] statuses`, and `[nodes] card_rows`, which names exactly two rows or is refused. Without a
+declaration, the method's words. The prose around them stays as shipped: it is written to be deleted.
+Measured the other way: a framing written in French failed the lint at the birth of every node.
+
 ⚠ **The declaration is written as text, and additively.** The standard library reads TOML and
 writes none, and a rewrite through any serializer would drop every comment — and the comments are
 what carry the reason each threshold holds, which is the one property the format was chosen for.
