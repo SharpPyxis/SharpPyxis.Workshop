@@ -73,7 +73,9 @@ is active, on hold, or blocked, and by what.
 node is **qualified**: `billing:[RELEASE]` names the node, `:[RELEASE]` names the root. A bare
 citation resolves where it is written. Two nodes each closing a `[RELEASE]` is the ordinary case,
 not a collision — the key is stable *per node* — and the qualifier is what keeps a citation from
-resolving against the wrong one in silence, which a bare tag would do without a sound.
+resolving against the wrong one in silence, which a bare tag would do without a sound. The same
+work never carries one tag in two nodes: it lives in one, or splits — `tree.md` § *Citing across
+nodes*.
 
 | Prefix | Means |
 | --- | --- |

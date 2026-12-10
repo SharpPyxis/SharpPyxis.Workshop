@@ -172,6 +172,12 @@ re-read against what the session did — `tracking.md` § *Closing a session*.
 
 - **A tag is unique within its node.** Two nodes may both carry `[RELEASE]`, and a bare citation
   resolves in the node where it is written.
+- **A piece of work lives in one node.** A node that depends on it cites it qualified and opens
+  nothing of its own. When each of two nodes holds open work of its own, the piece **splits** — one
+  tag per half, each citing the other qualified: `billing:[EXPORT]` in one, `docs:[EXPORT-GUIDE]` in
+  the other. ⚠ Never the same tag for the same work in two nodes: the rule above allows it, and a
+  reader then takes two halves for one piece of work — measured, on the first product split into
+  nodes. Two `[RELEASE]` in two nodes are two pieces of work, and stay as they are.
 - **A citation that leaves its node is qualified**: `billing:[RELEASE]` names the node, `:[RELEASE]`
   names the root. The lint resolves a qualified citation in the node it names, a bare one in the
   current node, and fails a bare one that resolves nowhere — the warning that a tag is cited from
