@@ -6,8 +6,10 @@
 > it is missing.
 
 This file is the portable part. It states **what** the recovery backup holds, when it is updated,
-and what a restoration promises. ⚠ **The reference implementation is not written yet**: until it is,
-this contract is the design, and nothing in the method runs it.
+and what a restoration promises. `workshop-backup.py` is one implementation of it — the reference
+one. ⚠ **Half of it is written**: `update` keeps the backup up to date; the restoration and
+`restore.md` are not written yet, and until they are, nothing in the method runs the update — a
+backup nobody can restore from is not offered.
 
 ---
 
