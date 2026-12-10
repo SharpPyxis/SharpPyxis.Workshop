@@ -240,6 +240,13 @@ node that has measured its own may override them. What the budget measures is th
 sum re-read at every start — and a node is bounded file by file so that opening one stays
 affordable.
 
+⚠ **A split is a moment to measure again.** The root's thresholds were measured on a framing that has
+just lost most of its content: kept as they are, they bound nothing — not the root, which now sits far
+below them, and not a node, which inherits them. Recompute the root's by their formulas once the split
+is done, the budget included; a node's, the day it has content worth measuring, as its `[SETUP]` says.
+Measured after a split into six nodes, by the same formulas: atlas 59,500 → 24,500, todo 98,000 →
+24,000, budget 213,000 → 120,000.
+
 ## Work on a transverse corpus does not belong to a workshop
 
 The instance is read by every workshop and owned by none. **Open work on it lives in it**, declared

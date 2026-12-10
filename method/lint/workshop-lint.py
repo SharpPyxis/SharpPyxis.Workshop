@@ -601,23 +601,28 @@ def check_bootstrap_load(cfg, layout, report) -> None:
         return
     ratio = section.get("chars_per_token", 3.5)
 
-    chain = []
+    # Two shares, summed but said apart. The transverse one — the map and the instance — no workshop
+    # owns: one over its budget can prune its own documents and nothing else, and after a split into
+    # nodes the transverse share grows to a third of the chain, measured.
+    transverse_chain = []
     if layout.method:
-        chain.append(layout.method / "organization.md")
+        transverse_chain.append(layout.method / "organization.md")
     if layout.instance:
         # The method declares the slot; the instance fills it. Which files the instance reads
         # unconditionally is the instance's business, so the workshop declares them here.
         for name in section.get("instance_files", ["index.md"]):
-            chain.append(layout.instance / name)
-    for name in section.get("framing_files", list(cfg.get("sizes", {}).keys())):
-        chain.append(layout.framing / name)
+            transverse_chain.append(layout.instance / name)
+    own_chain = [layout.framing / name for name in section.get("framing_files", list(cfg.get("sizes", {}).keys()))]
     if cfg.get("nodes"):
         # The index of the nodes is read at every start, with the root's three documents.
-        chain.append(layout.framing / "nodes.md")
+        own_chain.append(layout.framing / "nodes.md")
+    chain = transverse_chain + own_chain
 
     found = [p for p in chain if p.is_file()]
     missing = [p for p in chain if not p.is_file()]
     total = sum(len(read_text(p)) for p in found)
+    transverse = sum(len(read_text(p)) for p in transverse_chain if p.is_file())
+    share = "of which %d transverse — the map and the instance, not this workshop's to prune" % transverse
     tokens = round(total / ratio)
 
     if missing:
@@ -629,13 +634,14 @@ def check_bootstrap_load(cfg, layout, report) -> None:
         for path in missing:
             report.detail("unreachable: %s" % path)
     elif total <= budget:
-        report("OK", "bootstrap load: %d characters (~%d tokens, budget %d)" % (total, tokens, budget))
+        report("OK", "bootstrap load: %d characters (~%d tokens, budget %d), %s" % (total, tokens, budget, share))
     else:
         report(
             "WARN",
             "bootstrap load: %d characters (~%d tokens) > budget %d — this total is re-read at every session"
             % (total, tokens, budget),
         )
+        report.detail(share)
 
 
 def check_planning(cfg, layout, report) -> None:

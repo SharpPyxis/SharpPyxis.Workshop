@@ -129,6 +129,11 @@ code is opened: the method's map, the instance index and the identity file it de
 workshop's tensed documents. ⚠ A workshop that checks only the per-file sizes is not measuring
 its budget — it is measuring its balance.
 
+The report says how much of the total is **transverse** — the map and the instance's files — as
+information, never as a threshold: a workshop over its budget can prune its own documents and
+nothing else, and a total that does not separate the two sends it looking for weight it does not
+own. Measured: after a framing split into nodes, the transverse share was a third of the chain.
+
 **Planning documents — a status header, and a resolvable tag.** Every document in the long-form
 folder carries `> Statut :` (or its local equivalent). Without it the folder holds documents at
 four different stages and says so nowhere. A `[TAG]` cited in that header must be findable in
