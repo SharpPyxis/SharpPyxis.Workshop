@@ -111,7 +111,7 @@ file.
 ## What you have to say
 
 The writing is mostly the agent's; the sentences are yours, and there are few of them. Two in the
-ordinary life of a session, six that come up only when their case does.
+ordinary life of a session, eight that come up only when their case does.
 
 None of them is a command or a keyword. They are the facts the corpus cannot know — which workshop,
 that the last session was cut, that we are closing. Everything else fires because a trigger was
@@ -127,18 +127,33 @@ read, which is what keeps this list short.
 | A finding concerns another workshop | *"Drop a note for Ledger about this."* The note is written under the exact name of the target workshop, which serves as the address. The next session opened on `Ledger` reads it, records whatever it decides to keep, and deletes the file — it carries a finding, and nothing in it runs on arrival |
 | Nothing exists yet | *"I have just copied the method here. There is nothing else yet."* — plus the entry point. The agent finds no instance and **offers** to build one |
 | The last session was cut before it recorded anything | Say so. The state is then established from the disk, mechanically, and the trace of that session is looked for before its reasons are called lost. The work is not replayed |
+| A root is to be rebuilt from its backup | Get the backup folder back by your own means, open a session on it, and say *"read restore.md"*. The agent asks where the root goes, then checks what the restoration needs — git, Python, a sign-in to each host — and offers to install what is missing. The repositories are cloned, the files outside them and the commits no remote had are put back, and nothing that already exists is overwritten |
 | A workshop is to be created | *"Create the workshop Ledger, with the repositories ledger.api and ledger.web."* The installer lays it out, so it matches every other one |
 | A node is to be added | *"Add the node billing to Ledger, with its repository."* The installer lays it out under the framing's `nodes/`, adds its card and its declaration, and prints the folder to add to the wiring — which you add last, after the handover |
 | A framing is to be split, or imported as a node | *"Split Ledger's framing: billing becomes a node."* The documents are moved — or imported — under `nodes/billing/` first, then the installer adopts them: the card and the declaration, nothing written inside the folder |
 | A repository is to be published | Say so. The private-to-public pass is a procedure rather than a case-by-case call |
 
 Passing a finding to a neighbor comes up whenever a subject overflows the workshop that is open;
-the other five are one-off events. The agent reports what **it** finds outside its perimeter
+the other seven are one-off events. The agent reports what **it** finds outside its perimeter
 without being asked, so the sentence covers what you know belongs elsewhere.
 
-Two more are answers rather than sentences: the agent offers the onboarding interview, and offers
-to install the runtime the checks need. Both stay offers, because the cost falls on your machine
+Three more are answers rather than sentences: the agent offers the onboarding interview, offers to
+install the runtime the checks need, and offers to set up the **recovery backup** when your instance
+declares none — described just below. All three stay offers, because the cost falls on your machine
 and on your session.
+
+The recovery backup deserves a word, because its name promises more than it does on its own. Your
+repositories are already safe on their remotes. What is not is everything around them: which
+repository sits where, the files git does not track, and the commits you have not pushed yet. A root
+of workshops cannot live in a synchronized folder, since git and a synchronization client would
+rewrite the same files. So the method keeps that remainder up to date, at every close, in a folder
+you choose, and a restoration starts from that folder alone.
+
+**That folder protects nothing while it stays on the same machine as the root.** A lost disk takes
+both. It becomes a backup once it is copied elsewhere — by placing it in a synchronized folder, or
+within the backup you already run. The method neither makes that copy nor checks it, so choose the
+destination with that in mind. The folder also holds what git ignores, keys and environment files
+included: keep it private.
 
 ⚠ **These are rules an agent reads, not mechanisms that fire.** A rule read at the start of a
 session loses against a concrete case three hours later, and the method says so about its own. Where
@@ -416,9 +431,13 @@ to read from — and the four steps above were walked end to end on it, day zero
 then the same four steps have been walked by **somebody other than the author**, on their own
 machine, starting from an empty root and the published archive.
 
-⚠ **Nodes** — a framing split in one level — are written, checked and installed, and two real
-workshops run on them: a family of packages, one repository per node, and a product whose code is
-one repository, split by mechanism. They are not released until that trial says the form holds.
+**Nodes** — a framing split in one level — shipped in `0.10.0`, after two real workshops had run on
+them: a family of packages, one repository per node, and a product whose code is one repository,
+split by mechanism.
+
+The **recovery backup** shipped in the same version. Its restoration has been rehearsed on a
+simulated root, deleted and then rebuilt elsewhere by an agent given only the backup folder. It has
+not yet been needed on a real one.
 
 ⚠ What has still **not** been exercised is a **case-sensitive file system**. The layout resolves
 by structure rather than by hardcoded names, which is what makes the copy above the whole

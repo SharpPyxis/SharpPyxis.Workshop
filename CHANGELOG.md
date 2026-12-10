@@ -7,6 +7,62 @@ This file ships inside the archive, which is the point: a copy has no git histor
 
 ---
 
+## 0.10.0 — nodes, and the recovery backup
+
+**Updating from `0.9.0`**: copy the new `method/` over yours. A workshop without nodes changes nothing
+and sees one new line in its report, *nodes: none declared*. The first session after the update offers
+the recovery backup: one line in a new `instance/backup.toml`, declared in your index — or *later*, and
+the lint says so at every close. The folder protects nothing until you copy it off the machine — the
+readme says why. Nothing in `lint.toml` is required; the template carries a commented `[nodes]` block
+for the day a workshop splits. If you translated `[todo] statuses`, keep the active one first: the
+installer writes it into every node it adds.
+
+### Added
+
+- **Nodes**, a framing split in one level (`tree.md`): a workshop too large for one framing carries the
+  same documents once per node under `nodes/`, and a `nodes.md` at the root, one card per node saying
+  what it is, its state and when to open it. The root is read at every start, a node when the work calls
+  for it — named in the request, or settled with the developer from the index. A node may have one
+  repository, several, or none — a product whose code is one repository splits by mechanism, and the
+  need is the weight of the framing, not the number of repositories. A session opens on the workshop,
+  never on a node. One wiring per workshop, one framing repository, nodes included. Tags are unique per
+  node, qualified when a citation leaves it; a bare citation falls back to the root. A piece of work
+  lives in one node, and splits into one tag per half when two nodes each hold part of it. The lint
+  holds declaration, cards and folders in step, runs the socle per node, resolves citations across
+  nodes — a narrative or a root document by its path from the framing root —, names the qualified form
+  to write for a bare tag that lives in a sibling, and says what opening the heaviest node costs; a node
+  overrides any section of the root's configuration, `[nodes.<name>.<section>]`. The installer adds a
+  node to an existing workshop (`--child`, `--repo`) and prints the wiring entry, or adopts one whose
+  documents are already in place — moved from the root, or imported by `git subtree add` — writing only
+  its card and its declaration (`--adopt`); the words of the skeleton the lint reads — the status of its
+  `[SETUP]`, the two rows of its card — are the workshop's own, taken from its `lint.toml`, so a node
+  born into a translated framing passes the lint. Templates `node/` and `nodes/`.
+- **The recovery backup** (`backup/`): a root of workshops cannot live in a synchronized folder, so what
+  git does not save — the tree and its remotes, the files outside the repositories, the commits no
+  remote has, as bundles — is kept up to date in a folder the developer chooses, declared in
+  `instance/backup.toml`. Updated at every close, over the whole root; offered at start when the
+  instance declares none, and asked last by the onboarding. A root is rebuilt from that folder alone:
+  `restore.md` in it is the entry point, and `workshop-backup.py restore` writes only what does not
+  exist, applies the saved commits by fast-forward only, and keeps the update from running until a
+  restoration is complete. The lint reports a backup undeclared, unreachable, pending or a week old —
+  always a `WARN`.
+
+### Changed
+
+- **For nodes** — `organization.md` (vocabulary, layout, a node under the third resolution test, step 8
+  of the reading order, one sentence of perimeter, the index), `tracking.md` (a section for `nodes.md`,
+  tags per node, narratives by path, two handoffs, the close over root and nodes opened, a split as a
+  moment to measure the thresholds again), `bootstrap.md` (one wiring listing the nodes' repositories,
+  the budget stays the root's), `git.md` (one framing repository, commits name the node),
+  `lint/CONTRACT.md` § *Nodes*, `setup/CONTRACT.md` § *Adding a node*, `templates/README.md`, the
+  repository readme.
+- **Outside nodes** — a todo prefix recognized by its Unicode category, `So` and `Sm` both, and a
+  bootstrap load that says its transverse share, the map and the instance, which no workshop can prune.
+- **For the backup** — `organization.md` § *Step 0* (the offer), `tracking.md` § *Closing a session*
+  (step 6), `onboarding.md` (the last question, and a day-one index of two lines, `messages/`
+  included), `lint/CONTRACT.md` (the check), the repository readme (what the folder does and does not
+  protect, and the sentence that restores a root).
+
 ## 0.9.0 — checks that went quiet without saying so
 
 **Updating from `0.8.0`**: copy the new `method/` over yours. If you import `workshop-lint.py` as a
