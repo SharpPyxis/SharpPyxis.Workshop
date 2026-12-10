@@ -564,7 +564,7 @@ def apply_bundle(rest: Restoration, repo: Path, repository: dict) -> None:
         rest.miss("%s: the bundle could not be fetched — %s" % (relative, last_line(fetched)))
         return
     current = git(repo, "branch", "--show-current").stdout.strip()
-    diverged, moved_any = [], False
+    diverged, moved = [], []
     for sha, branch in bundle_heads(bundle):
         local = resolves(repo, "refs/heads/" + branch)
         if not local:
@@ -574,16 +574,16 @@ def apply_bundle(rest: Restoration, repo: Path, repository: dict) -> None:
                 local = resolves(repo, "refs/heads/" + branch)
         if not local:
             git(repo, "update-ref", "refs/heads/" + branch, sha)
-            moved_any = True
+            moved.append(branch)
         elif git(repo, "merge-base", "--is-ancestor", sha, local).returncode == 0:
             pass
         elif git(repo, "merge-base", "--is-ancestor", local, sha).returncode == 0:
-            moved = (git(repo, "merge", "--ff-only", "--quiet", sha) if branch == current
-                     else git(repo, "update-ref", "refs/heads/" + branch, sha, local))
-            if moved.returncode != 0:
-                diverged.append("%s (%s)" % (branch, last_line(moved)))
+            forwarded = (git(repo, "merge", "--ff-only", "--quiet", sha) if branch == current
+                         else git(repo, "update-ref", "refs/heads/" + branch, sha, local))
+            if forwarded.returncode != 0:
+                diverged.append("%s (%s)" % (branch, last_line(forwarded)))
                 continue
-            moved_any = True
+            moved.append(branch)
         else:
             diverged.append(branch)
             continue
@@ -595,8 +595,8 @@ def apply_bundle(rest: Restoration, repo: Path, repository: dict) -> None:
         )
         return
     rest.counts["bundles"] += 1
-    if moved_any:
-        rest.report.did("%s: bundle applied (%s commit(s))" % (relative, repository.get("unpushed", "?")))
+    if moved:
+        rest.report.did("%s: bundle applied to %s" % (relative, ", ".join(moved)))
     else:
         rest.report.note("%s: bundle already in" % relative)
 
@@ -711,36 +711,53 @@ def restore_files(rest: Restoration) -> list:
     return copied
 
 
-def old_root_mentions(rest: Restoration, copied: list) -> None:
-    """A root restored elsewhere leaves behind every absolute path to where it was. Listed, never
-    rewritten: which of them still matter is the developer's to judge."""
+def old_root_mentions(rest: Restoration) -> bool:
+    """A root restored elsewhere leaves behind every absolute path to where it was — in the files the
+    backup held, and in tracked files too. Searched over the whole restored root, with the backup's
+    exclusions; listed, never rewritten: which of them still matter is the developer's to judge.
+    Returns whether an editor wiring is among them, since one fails the lint of every workshop."""
     original = rest.manifest["root"]
     if os.path.normcase(original) == os.path.normcase(str(rest.root)):
-        return
+        return False
     forms = {original, original.replace("\\", "/"), original.replace("\\", "\\\\")}
     fold = os.path.normcase("A") == "a"
     if fold:
         forms = {f.lower() for f in forms}
+    names = set(rest.manifest["excluded"]["names"])
+    paths = set(rest.manifest["excluded"]["paths"])
     found = []
-    for path in copied:
-        try:
-            if path.stat().st_size > 1 << 20:
+    for folder, subfolders, files in os.walk(rest.root):
+        here = Path(folder)
+        subfolders[:] = sorted(d for d in subfolders
+                               if d not in names and rel(here / d, rest.root) not in paths)
+        for name in sorted(files):
+            path = here / name
+            try:
+                if path.stat().st_size > 1 << 20:
+                    continue
+                data = path.read_bytes()
+            except OSError:
                 continue
-            text = path.read_bytes().decode("utf-8", errors="ignore")
-        except OSError:
-            continue
-        if fold:
-            text = text.lower()
-        if any(f in text for f in forms):
-            found.append(rel(path, rest.root))
-    if found:
-        print()
-        print("These restored files name the former root, %s:" % original)
-        for relative in found:
-            print("    %s" % relative)
+            if b"\0" in data:
+                continue  # binary
+            text = data.decode("utf-8", errors="ignore")
+            if fold:
+                text = text.lower()
+            if any(f in text for f in forms):
+                found.append(rel(path, rest.root))
+    if not found:
+        return False
+    print()
+    print("These files name the former root, %s:" % original)
+    for relative in found:
+        print("    %s" % relative)
+    wiring = any(f.endswith(".code-workspace") for f in found)
+    if wiring:
+        print("An editor wiring among them fails the lint of every workshop until it is corrected.")
+    return wiring
 
 
-def lint_workshops(rest: Restoration) -> None:
+def lint_workshops(rest: Restoration, wiring: bool) -> None:
     lint = rest.root / rest.manifest["meta"] / "method" / "lint" / "workshop-lint.py"
     if not lint.is_file():
         rest.report.warn("the lint is not where the manifest places the meta level (%s) — not run" % lint)
@@ -754,7 +771,31 @@ def lint_workshops(rest: Restoration) -> None:
         summary = next((l for l in reversed(result.stdout.splitlines()) if "FAIL" in l and "·" in l), last_line(result))
         print("[lint ] %-36s %s" % (workshop.name, summary.strip()))
         if result.returncode != 0:
-            rest.report.warn("%s: the lint reports a FAIL — run it in that workshop to read it" % workshop.name)
+            rest.report.warn("%s: the lint reports a FAIL — %s" % (workshop.name,
+                             "correct the wiring above first, then run the lint again" if wiring
+                             else "run it in that workshop to read it"))
+
+
+def local_only(rest: Restoration) -> None:
+    """What came back from the bundles is now on this disk and in the backup, and nowhere else. Said
+    per branch, since a bundle may fill a branch that is not the one checked out."""
+    lines = []
+    for repository in rest.manifest["repositories"]:
+        repo = rest.root / repository["path"]
+        if repository["path"] in rest.held or not (repo / ".git").exists():
+            continue
+        branches = []
+        for branch in git(repo, "for-each-ref", "--format=%(refname:short)", "refs/heads").stdout.split():
+            count = git(repo, "rev-list", "--count", branch, "--not", "--remotes").stdout.strip()
+            if count and count != "0":
+                branches.append("%s (%s)" % (branch, count))
+        if branches:
+            lines.append("    %-36s %s%s" % (repository["path"], ", ".join(branches),
+                                             "" if repository["remotes"] else "  — no remote"))
+    if lines:
+        print()
+        print("Commits no remote has, on this machine and in the backup only:")
+        print("\n".join(lines))
 
 
 def restore(report: Report, root_arg: str) -> int:
@@ -783,8 +824,9 @@ def restore(report: Report, root_arg: str) -> int:
         print("Dry run: nothing written. %d repositories in the manifest, %d remote(s) unreachable." % (len(manifest["repositories"]), unreachable))
         return 1 if (unreachable or rest.missing) else 0
 
-    old_root_mentions(rest, copied)
-    lint_workshops(rest)
+    wiring = old_root_mentions(rest)
+    lint_workshops(rest, wiring)
+    local_only(rest)
     print()
     print("%d repositories cloned, %d already there, %d bundle(s) applied, %d file(s) copied."
           % (rest.counts["cloned"], rest.counts["there"], rest.counts["bundles"], len(copied)))

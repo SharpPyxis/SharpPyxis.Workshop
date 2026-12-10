@@ -140,9 +140,11 @@ The developer gets the backup folder back by their own means, opens a session on
    meantime — pushed from another machine — the fast-forward fails: the script says so, leaves the
    references in place, and forces nothing. A repository with no remote is initialised, then
    filled from its bundle.
-5. **The lint of every workshop**, and a report: what came back, what did not, and why. A root
-   restored elsewhere than it was also gets the list of restored files that still name the former
-   location — listed, never rewritten.
+5. **The lint of every workshop**, and a report: what came back, what did not, and why; and per
+   branch, the commits no remote has, which are on that machine and in the backup only. A root
+   restored elsewhere than it was also gets the list of its files, tracked or not, that still name
+   the former location — listed, never rewritten. An editor wiring among them fails the lint of
+   every workshop, and the report says so.
 
 **Running it again is how a failure is retried**: what is there is left alone, and a bundle already
 applied is a no-op.
