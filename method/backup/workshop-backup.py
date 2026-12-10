@@ -23,6 +23,7 @@ import hashlib
 import json
 import os
 import shutil
+import stat
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -273,6 +274,34 @@ class Survey:
 # ============================================================================================
 
 
+def writable(path: Path) -> None:
+    """Clear the read-only attribute, where the file system has one. A synchronization client may set
+    it on every folder it holds — OneDrive does, a few seconds after the folder appears — and Windows
+    then refuses to delete the folder even empty. copy2 carries it too, from a read-only file in the
+    root to its copy, which the next pass could then neither overwrite nor delete."""
+    try:
+        attributes = getattr(path.lstat(), "st_file_attributes", 0)
+    except OSError:
+        return
+    if attributes & stat.FILE_ATTRIBUTE_READONLY:
+        os.chmod(path, stat.S_IWRITE)
+
+
+def delete(path: Path, label: str, report: Report) -> bool:
+    """Remove a file or an empty folder of the backup. A failure is a warning, not a stop: the rest of
+    the pass — the bundles, the manifest — matters more than one entry the mirror could not drop."""
+    try:
+        writable(path)
+        if path.is_dir():
+            path.rmdir()
+        else:
+            path.unlink()
+    except OSError as error:
+        report.warn("%s: not removed — %s" % (label, error))
+        return False
+    return True
+
+
 def same_file(source: Path, target: Path) -> bool:
     """Size and modification time, as an incremental copy judges. copy2 carries the time across,
     and two seconds of tolerance absorb the file systems that store it coarsely."""
@@ -301,6 +330,7 @@ def mirror_files(survey: Survey, destination: Path, report: Report) -> dict:
         if not report.dry_run:
             try:
                 target.parent.mkdir(parents=True, exist_ok=True)
+                writable(target)
                 shutil.copy2(source, target)
             except OSError as error:
                 report.warn("%s: not copied — %s" % (relative, error))
@@ -308,12 +338,12 @@ def mirror_files(survey: Survey, destination: Path, report: Report) -> dict:
     if target_root.is_dir():
         for path in sorted(target_root.rglob("*"), reverse=True):
             relative = rel(path, target_root)
+            label = "%s/%s" % (FILES, relative)
             if path.is_file() and relative not in survey.files:
-                removed += 1
-                if not report.dry_run:
-                    path.unlink()
+                if report.dry_run or delete(path, label, report):
+                    removed += 1
             elif path.is_dir() and not report.dry_run and not any(path.iterdir()):
-                path.rmdir()
+                delete(path, label, report)
     report.did("%s/: %d file(s) copied, %d unchanged, %d removed" % (FILES, copied, unchanged, removed))
     return sizes
 
@@ -370,9 +400,8 @@ def write_bundles(survey: Survey, destination: Path, report: Report) -> None:
     if target_root.is_dir():
         for path in sorted(target_root.rglob("*.bundle")):
             if path not in kept:
-                if not report.dry_run:
-                    path.unlink()
-                report.did("%s: bundle removed — everything in it is on a remote now" % rel(path, target_root))
+                if report.dry_run or delete(path, "%s/%s" % (BUNDLES, rel(path, target_root)), report):
+                    report.did("%s: bundle removed — everything in it is on a remote now" % rel(path, target_root))
 
 
 def copy_entry_points(meta: Path, destination: Path, report: Report) -> None:

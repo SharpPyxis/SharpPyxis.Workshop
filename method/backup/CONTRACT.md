@@ -163,3 +163,9 @@ developer gives up for good what it lists.
 The implementation reports what it did, one line per artefact, and exits non-zero on refusal. A
 refusal is a normal outcome: every one in this contract exists because the alternative is a root
 silently different from the one that was saved.
+
+An entry the update cannot copy or remove is a **warning**, not a refusal: the pass goes on, and the
+bundles and the manifest are still written, since they matter more than one file of the mirror. The
+next pass tries again. ⚠ **A read-only attribute is not a reason to fail.** A synchronization client
+may set it on every folder it holds, and Windows then refuses to delete a folder even when it is empty.
+The update clears the attribute before it overwrites or deletes anything in the backup.
