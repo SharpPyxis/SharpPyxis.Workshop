@@ -415,8 +415,9 @@ to read from — and the four steps above were walked end to end on it, day zero
 then the same four steps have been walked by **somebody other than the author**, on their own
 machine, starting from an empty root and the published archive.
 
-⚠ **Nodes** — a framing split in one level — are written, checked and installed, on a simulated
-workshop only: no real workshop runs on them yet, and they are not released until one does.
+⚠ **Nodes** — a framing split in one level — are written, checked and installed, and two real
+workshops run on them: a family of packages, one repository per node, and a product whose code is
+one repository, split by mechanism. They are not released until that trial says the form holds.
 
 ⚠ What has still **not** been exercised is a **case-sensitive file system**. The layout resolves
 by structure rather than by hardcoded names, which is what makes the copy above the whole

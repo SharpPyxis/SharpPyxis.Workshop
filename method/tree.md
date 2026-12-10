@@ -23,6 +23,12 @@ What the split lost was the **global context**: the view of the whole, available
 A node restores the detail without losing that view. The root is read always; a node is read when
 the work calls for it.
 
+⚠ **The need is the weight of the framing, not the number of repositories.** The second case
+measured was a product whose code fits in one repository: its framing split into six nodes, one per
+mechanism, none with a repository of its own. What every session re-reads at start-up went from
+205,000 characters to 101,000 by moving files alone, nothing pruned; opening a node costs between
+2,300 and 36,000 on top.
+
 **One level, and no more.** A node has no nodes. A real case may ask for a second level one day,
 and will be handled then; providing for it now would be deciding ahead on a case nobody has seen,
 which this method refuses everywhere else.
@@ -44,14 +50,17 @@ else is.
 - **A node is named after its code repository** when it has one, and the framing's tree then
   mirrors the workshop's. A repository without a node is ordinary — it is part of the main
   project; a node without a repository is allowed — a transverse subject that deserves a framing
-  and no code. A node may also cover several repositories: it then takes a name of its own, its
+  and no code, or a mechanism inside a repository the root already owns. A node may also cover several repositories: it then takes a name of its own, its
   card lists them, and its `lint.toml` declaration carries no `repository` key — the repositories
   are declared with the workshop's, which is what checks them.
 - **The main project is the root.** What everything else revolves around has no sub-folder: its
   framing is the workshop's own. In a family of packages around a platform, the platform is the
   root and every package is a node — the foundation package included, which underlies everything
   and is the center of nothing. In a product made of a site, an API and an application, the product
-  is the root and each of the three is a node.
+  is the root and each of the three is a node. In a product whose code is one repository, the
+  product is the root and its mechanisms are the nodes — the engine, the rendering, the hosts —
+  none with a repository of its own: the split follows the weight of the framing, not the layout
+  of the code.
 - **A small part has no node.** It is a paragraph of the root's atlas and a section of its todo.
   It earns a node the day the paragraph stops being enough, and loses it when it closes.
 - **One framing repository for the root and its nodes.** A transverse decision is then one commit,
