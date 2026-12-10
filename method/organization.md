@@ -36,6 +36,12 @@ plainly that you are working without the identity rules. This is the same discip
 offering to install a missing runtime, and for the same reason: the cost falls on someone
 else's machine.
 
+**If the instance's index declares no `backup.toml`**, say so the same way, and offer. A root of
+workshops cannot live in a synchronized folder, so a crash takes with it everything git does not
+save: the tree, the files outside the repositories, the commits not pushed. The recovery backup is
+that and nothing else — `backup/CONTRACT.md` says how to set it up. On a machine with no instance,
+the onboarding asks instead, last.
+
 ## Precedence — what you already remember does not decide here
 
 If you carry a memory of your own — a private store, a project note, a fact recalled from an

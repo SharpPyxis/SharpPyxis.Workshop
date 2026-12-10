@@ -46,12 +46,13 @@ if sys.version_info < (3, 11):
 
 import argparse
 import copy
+import json
 import os
 import re
 import subprocess
 import tomllib
 import unicodedata
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 # The report is dense in symbols the framing itself uses. A console that cannot print them
@@ -1606,6 +1607,57 @@ def check_mailbox(cfg, layout, report) -> None:
         report("OK", "instance/messages/: %d message(s) waiting, every address resolves to a workshop" % delivered)
 
 
+# --------------------------------------------------------------------------------------------
+# The recovery backup — declared, reachable, recent
+# --------------------------------------------------------------------------------------------
+
+# A close updates the backup, so a week without one means closes are skipping it — or that nobody
+# worked for a week, in which case the WARN is gone after the next close.
+BACKUP_STALE_DAYS = 7
+
+
+def check_backup(cfg, layout, report) -> None:
+    """`backup/CONTRACT.md` § *When it is updated*: the map's sentence is the rule, and this is its
+    mechanism, since a rule read at start-up loses to the concrete case hours later. Every outcome is
+    a WARN: a missing backup does not make a framing wrong. The file and the two names read in the
+    backup folder are fixed by that contract, as the mailbox's name is fixed by the method."""
+    if not layout.instance:
+        return
+    declared = layout.instance / "backup.toml"
+    if not declared.is_file():
+        report("WARN", "instance/backup.toml: absent — no recovery backup is declared, and what git does not save "
+                       "is lost with this machine (backup/CONTRACT.md)")
+        return
+    try:
+        destination = tomllib.loads(read_text(declared)).get("destination")
+    except tomllib.TOMLDecodeError as error:
+        report("WARN", "instance/backup.toml: does not parse — %s" % error)
+        return
+    if not destination:
+        report("WARN", "instance/backup.toml: declares no destination")
+        return
+    folder = Path(destination).expanduser()
+    if not folder.is_dir():
+        report("WARN", "instance/backup.toml: %s is unreachable — the backup cannot be updated" % destination)
+        return
+    if (folder / "restore-pending.json").is_file():
+        report("WARN", "instance/backup.toml: a restoration from %s is incomplete — the update refuses to run "
+                       "until it is finished (restore-pending.json)" % destination)
+        return
+    manifest = folder / "manifest.json"
+    try:
+        updated = datetime.fromisoformat(json.loads(read_text(manifest))["updated"])
+    except (OSError, ValueError, KeyError, TypeError):
+        report("WARN", "instance/backup.toml: %s holds no readable manifest.json — never updated?" % destination)
+        return
+    age = (datetime.now(timezone.utc) - updated).days
+    if age >= BACKUP_STALE_DAYS:
+        report("WARN", "instance/backup.toml: last updated %d day(s) ago — closes are not updating it "
+                       "(tracking.md § Closing a session)" % age)
+        return
+    report("OK", "instance/backup.toml: updated %s" % ("today" if age == 0 else "%d day(s) ago" % age))
+
+
 # ============================================================================================
 # Checks a workshop declares for itself
 # ============================================================================================
@@ -1900,6 +1952,7 @@ def main(argv) -> int:
     if arguments.check_updates:
         check_published_version(config, layout, report)
     check_mailbox(config, layout, report)
+    check_backup(config, layout, report)
     check_repositories(config, layout, report)
     check_meta_line_endings(config, layout, report)
     check_editor_workspaces(config, layout, report)

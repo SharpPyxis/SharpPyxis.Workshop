@@ -318,6 +318,15 @@ applies. Neither takes a configuration key. ⚠ A mailbox that is absent is **re
 over: the method ships that folder, so its absence means a finding for a neighbour has nowhere to
 go — and silence there would be indistinguishable from an empty one.
 
+**The recovery backup — declared, reachable, recent.** `backup/CONTRACT.md`: the instance declares
+it in `backup.toml`, and every close updates it. Reported, each as a `WARN`: no `backup.toml`; no
+destination, or one that is not a folder; a restoration from it still incomplete
+(`restore-pending.json`), which keeps the update from running; no readable `manifest.json`; a last
+update **seven days old or more**. ⚠ **Never a `FAIL`**: a missing backup does not make a framing
+wrong, and blocking a close over it would block the very step that updates it. The threshold is a
+week because a close updates the backup: past that, closes are skipping it — or nobody worked, and
+the next close clears it.
+
 ## Nodes — a framing split in one level
 
 `tree.md` lets a workshop too large for one framing split it into **nodes**, each a sub-folder of

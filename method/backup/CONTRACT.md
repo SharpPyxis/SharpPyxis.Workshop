@@ -7,9 +7,7 @@
 
 This file is the portable part. It states **what** the recovery backup holds, when it is updated,
 and what a restoration promises. `workshop-backup.py` is one implementation of it — the reference
-one, with `restore.md` beside it. ⚠ **Nothing in the method runs the update yet**: the close step,
-the check at start and the onboarding question below are not written, and until they are the
-developer who wants the backup runs `update` by hand.
+one, with `restore.md` beside it.
 
 ---
 
@@ -113,8 +111,13 @@ instance that declares no backup is said in a sentence, the backup is **offered*
 waits for the answer, as for a missing instance. On a new machine the onboarding interview asks the
 question last, so the first session makes one offer, not two.
 
+**Accepted, the setup is three gestures**: write `backup.toml` with the destination the developer
+named, declare it in the instance's index, and run the update once —
+`py -3 -B <meta>/method/backup/workshop-backup.py update` — so that the first close is
+not the first backup, and a destination that cannot be written to says so now.
+
 **At the close, the lint checks it**: `backup.toml` declared, its destination reachable, the last
-update recent. A `WARN`, never a `FAIL` — a missing backup does not make a framing wrong. The map's
+update less than a week old. A `WARN`, never a `FAIL` — a missing backup does not make a framing wrong. The map's
 sentence is the rule; the check is the mechanism, since a rule read at start-up loses to the
 concrete case hours later.
 

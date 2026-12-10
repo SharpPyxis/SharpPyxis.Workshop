@@ -57,7 +57,8 @@ removed from per-tool trigger files.
 
 ## What the interview is for, and where it stops
 
-It produces **two files and no more**: an identity file, and the `index.md` that declares it.
+It produces **two files**, an identity file and the `index.md` that declares it — and a third if
+the last question gets an answer.
 
 The questions are already written, and not by this file — `organization.md` § *Step 0* states
 exactly what the instance is read for:
@@ -66,6 +67,11 @@ exactly what the instance is read for:
 > whether the person works alone or in a team.
 
 **Ask that, and stop there.** Four subjects, a handful of questions, ten minutes.
+
+**Then one last question: where the recovery backup goes.** A root of workshops cannot live in a
+synchronized folder, so nothing else on the machine saves what git does not (`backup/CONTRACT.md`).
+Asked here, it is the first session's only offer; left to § *Step 0*, it would be a second one. If
+the answer is *later*, write nothing for it — § *Step 0* offers again at the next start.
 
 ⚠ **Do not collect conventions.** It is tempting — the corpus is empty, the developer is
 available, and asking about their C# habits feels like the same conversation. It is not. A
@@ -83,8 +89,15 @@ version of an identity file is always slightly wrong, and it is much easier to f
 produce one.
 
 **An `index.md`.** It declares what exists in the folder and, for each file, **when it is read**.
-On day one it has a single line — the identity file, read always and first. That is not a poor
-index, it is a correct one, and `corpus.md` shows exactly what it looks like.
+On day one it has two lines — the identity file, read always and first, and `messages/`, the
+mailbox the method ships and names, which the lint wants declared like everything else in the
+folder. That is not a poor index, it is a correct one, and `corpus.md` shows exactly what it looks
+like.
+
+**`backup.toml`, if the last question was answered** — the destination, declared in the index on a
+line of its own saying the script and the lint read it, never the agent; then the update run once. `backup/CONTRACT.md` § *When it is updated* has the
+three gestures. It is not an exception to the rule below: its name is fixed by that contract, because
+a script has to find it without reading the index.
 
 ⚠ The interesting question arrives with the **second** file, not the first: a line that says
 *when* to read something has to be decidable before the file is opened, and getting that wrong
@@ -95,9 +108,9 @@ then rather than now — there is nothing to decide about a one-line index.
 here that hard-coded a filename would be wrong on the first machine that chose another. The
 method declares the slot and its timing; the instance declares what fills it.
 
-⚠ **Show both drafts before writing them.** These two files decide the first sentence of every
-future session, and they are being written by the party who has known the developer for ten
-minutes. Read them out, take the corrections, then write.
+⚠ **Show the drafts before writing them.** The identity file and the index decide the first
+sentence of every future session, and they are being written by the party who has known the
+developer for ten minutes. Read them out, take the corrections, then write.
 
 ## After that
 
