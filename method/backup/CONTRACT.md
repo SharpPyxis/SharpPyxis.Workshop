@@ -7,9 +7,9 @@
 
 This file is the portable part. It states **what** the recovery backup holds, when it is updated,
 and what a restoration promises. `workshop-backup.py` is one implementation of it — the reference
-one. ⚠ **Half of it is written**: `update` keeps the backup up to date; the restoration and
-`restore.md` are not written yet, and until they are, nothing in the method runs the update — a
-backup nobody can restore from is not offered.
+one, with `restore.md` beside it. ⚠ **Nothing in the method runs the update yet**: the close step,
+the check at start and the onboarding question below are not written, and until they are the
+developer who wants the backup runs `update` by hand.
 
 ---
 
@@ -60,7 +60,8 @@ It holds:
 ├── workshop-backup.py  the script restore.md runs — copied here, because the method is not on disk yet
 ├── manifest.json     the tree, the addresses, the local identities, the date of the last update
 ├── files/            everything outside a repository, mirroring the root, without any .git
-└── bundles/          one file per repository holding commits no remote has
+├── bundles/          one file per repository holding commits no remote has
+└── restore-pending.json  only while a restoration from this folder is incomplete
 ```
 
 ## What is saved
@@ -125,16 +126,32 @@ The developer gets the backup folder back by their own means, opens a session on
 1. **Where does the root go?** The original location is the default; the developer decides.
 2. **What is missing to restore?** git, Python 3.11, and an authentication to each host the
    manifest names. They are checked, and what is missing is **offered**, never installed unasked.
+   The check asks every remote for an answer, and git's own sign-in opens then: **that is the
+   moment to sign in**, before the clones, rather than finding a root with repositories missing.
    ⚠ The authentication is the developer's to give: an agent cannot sign in for them.
 3. **The script restores**, and it is creation, so the installer's rule applies: it **writes only
-   what does not exist**. Each repository is cloned where the manifest places it; a target that
-   exists and is not empty is refused, never merged. The files outside repositories are copied where
-   they are absent. The local identities are set again.
+   what does not exist**. Each repository is cloned where the manifest places it, the shallowest
+   first; a target that is already that repository — the same remotes — is left as it is, any
+   other target that is not empty is refused, never merged. The files outside repositories are
+   copied where they are absent, and **held back** under a repository that did not come back, whose
+   folder they would otherwise fill. The local identities are set again.
 4. **Then the bundles**: verified, fetched into references of their own (`refs/backup/*`), and
-   applied **by fast-forward only**. If a remote moved in the meantime — pushed from another machine —
-   the fast-forward fails: the script says so, leaves the references in place, and forces nothing.
-   A repository with no remote is cloned from its bundle.
-5. **The lint of every workshop**, and a report: what came back, what did not, and why.
+   applied **by fast-forward only**, the references deleted once applied. If a remote moved in the
+   meantime — pushed from another machine — the fast-forward fails: the script says so, leaves the
+   references in place, and forces nothing. A repository with no remote is initialised, then
+   filled from its bundle.
+5. **The lint of every workshop**, and a report: what came back, what did not, and why. A root
+   restored elsewhere than it was also gets the list of restored files that still name the former
+   location — listed, never rewritten.
+
+**Running it again is how a failure is retried**: what is there is left alone, and a bundle already
+applied is a no-op.
+
+⚠ **Until a restoration completes, the update refuses to run.** The backup is a mirror: updated over
+a half-restored root, it would delete what did not come back. The restoration writes
+`restore-pending.json` in the backup folder before anything else, lists in it what is missing, and
+removes it only when nothing is; the update stops while it is there. Deleting it by hand is how the
+developer gives up for good what it lists.
 
 ## Levels
 
