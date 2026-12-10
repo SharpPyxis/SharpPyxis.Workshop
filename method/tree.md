@@ -206,3 +206,17 @@ template, the code repository beside the others, the card in the index, the decl
 exists, as it refuses to write over anything that exists. The wiring entry for the new repository is
 the one thing it prints rather than writes: a wiring is changed last, after the handover
 (`bootstrap.md` § *Changing a wiring, and from where*).
+
+⚠ **Splitting an existing framing costs in citations, not in files.** Moving documents is cheap;
+every citation that now leaves its node has to be qualified, and each node born makes the next one
+dearer — a bare citation of work still at the root is requalified the day that work's node is born.
+Measured: some 230 citations requalified over one split into six nodes. Three habits keep it down:
+
+- **split in one pass** — every node in the same session — rather than one node at a time;
+- **leave at the root the long-form documents several nodes cite**: a document of the root is cited
+  by its path from anywhere, and moving it into one node turns every other node's citation into a
+  crossing;
+- **write no transitional state of a citation** into a document — *bare until X is born*: the next
+  birth makes it false, and it is then rewritten in the same commit as the citations themselves.
+
+For a bare tag that lives in another node, the lint says the qualified form to write.

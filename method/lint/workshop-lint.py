@@ -936,7 +936,16 @@ def check_cited_tags(cfg, layout, report, tags, delivered, family=None) -> None:
     if not orphans:
         report("OK", "cited tags: all resolve to an open piece of work or a delivered narrative")
     for tag, places in sorted(orphans.items()):
-        report("WARN", "cited tag [%s] exists nowhere — %s" % (tag, ", ".join(places[:4])))
+        # A bare tag that lives in another node is the commonest orphan of a split, and the family
+        # already knows where it lives: say the form to write. Measured: some 230 citations to
+        # requalify across the split of one framing, each found by hand.
+        owners = sorted(name for name, (open_, done) in family.items() if tag in open_ or tag in done)
+        if owners:
+            forms = " or ".join("`%s:[%s]`" % (owner, tag) for owner in owners)
+            report("WARN", "cited tag [%s] is not in this scope — it lives in another node: write %s — %s"
+                   % (tag, forms, ", ".join(places[:4])))
+        else:
+            report("WARN", "cited tag [%s] exists nowhere — %s" % (tag, ", ".join(places[:4])))
     for key, places in sorted(unresolved.items()):
         report("FAIL", "qualified citation %s resolves nowhere — %s" % (key, ", ".join(places[:4])))
     if len(family) > 1 and not unresolved:

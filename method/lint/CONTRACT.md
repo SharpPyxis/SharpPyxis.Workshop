@@ -358,7 +358,9 @@ resolves in the node `billing`, `:[RELEASE]` in the root, and a qualified citati
 nowhere — no such node, no such tag there — is a `FAIL`, as an addressed citation is: the form is
 unambiguous, so it cannot be a turn of phrase. A bare `[RELEASE]` resolves in the scope where it is
 written, **then in the root** — the family's common ground, visible from every node; a sibling's
-tags are not — and stays a `WARN` when it resolves nowhere, as everywhere else. A delivered
+tags are not — and stays a `WARN` when it resolves nowhere, as everywhere else. When the tag lives
+in a sibling, the `WARN` names the qualified form to write: that is the commonest orphan of a
+split, and the family already knows where it lives. A delivered
 narrative follows the same rule: `nodes/billing/done/RELEASE.md` resolves in that node from anywhere,
 `done/RELEASE.md` in the current scope then in the root. ⚠ The fallback is what keeps `:[TAG]`
 rare: it is needed only where the root's tag is shadowed by the node's own, and a bare citation
