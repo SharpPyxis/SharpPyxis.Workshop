@@ -207,6 +207,10 @@ exists, as it refuses to write over anything that exists. The wiring entry for t
 the one thing it prints rather than writes: a wiring is changed last, after the handover
 (`bootstrap.md` § *Changing a wiring, and from where*).
 
+A node whose documents already exist — moved from the root, or imported from a framing of its own —
+is **adopted** rather than created: the content first, under `nodes/<node>/`, then the installer with
+`--adopt`, which writes the card and the declaration and nothing inside the folder.
+
 ⚠ **Splitting an existing framing costs in citations, not in files.** Moving documents is cheap;
 every citation that now leaves its node has to be qualified, and each node born makes the next one
 dearer — a bare citation of work still at the root is requalified the day that work's node is born.

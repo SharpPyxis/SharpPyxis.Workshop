@@ -4,7 +4,7 @@
 Reference implementation of `setup/CONTRACT.md`. What it copies lives in `templates/`.
 
     py -3 <method>/setup/workshop-setup.py <Name> [--repos a b] [--from <framing>] [--dry-run]
-    py -3 <method>/setup/workshop-setup.py <Name> --child <node> [--repo] [--from <framing>] [--dry-run]
+    py -3 <method>/setup/workshop-setup.py <Name> --child <node> [--repo | --adopt] [--from <framing>] [--dry-run]
 
 Run it from the framing folder of the workshop you are currently in, or point `--from` at one.
 That folder is not decoration: it is what tells the installer the corpus root, the naming
@@ -23,7 +23,8 @@ it is being asked to do. See CONTRACT.md § *The one rule that bounds the whole 
 `--child` is the one addition to an existing workshop it makes — a node (`tree.md`), from a
 session of that workshop. It writes the node's skeleton under the framing's `nodes/`, its card
 and its declaration, and nothing that exists at the node's level; the wiring entry it prints.
-See CONTRACT.md § *Adding a node*.
+With `--adopt`, the node's documents are already in place, and only the card and the declaration
+are written. See CONTRACT.md § *Adding a node*.
 """
 
 import argparse
@@ -498,14 +499,19 @@ def checked_words(config: dict, report: Report) -> dict:
         report.refuse("[nodes] card_rows must name exactly two rows, the card's state and its trigger — found %d." % len(rows))
     words = {"STATUS": statuses[0], "STATE_ROW": rows[0], "OPEN_WHEN_ROW": rows[1]}
     if (statuses[0], rows[0], rows[1]) != ("active", "State", "Open when"):
-        report.note("skeleton written in this workshop's words: status « %s », card rows « %s » / « %s »" % (statuses[0], rows[0], rows[1]))
+        report.note("the words the lint reads, in this workshop's vocabulary: status « %s », card rows « %s » / « %s »" % (statuses[0], rows[0], rows[1]))
     return words
 
 
-def add_node(corpus: Corpus, name: str, node: str, with_repository: bool, report: Report) -> int:
+def add_node(corpus: Corpus, name: str, node: str, with_repository: bool, adopt: bool, report: Report) -> int:
     """A node is added to an EXISTING workshop — the reverse of the rule that bounds creation, and
     for the same reason: the folder is inside a framing that already has a session, so no author
-    other than that session is possible, and what is written is only what did not exist yet."""
+    other than that session is possible, and what is written is only what did not exist yet.
+
+    `adopt` declares a node whose content is already in place — moved there from the root, or
+    imported by `git subtree add`, which needs an empty prefix and so cannot follow a skeleton. The
+    folder is then required instead of refused, nothing inside it is written, and only the card and
+    the declaration are. Both real cases measured paid for a skeleton thrown away at once."""
     workshop = corpus.root / name
     framing = workshop / corpus.framing_name
     config_path = framing / "lint.toml"
@@ -523,7 +529,14 @@ def add_node(corpus: Corpus, name: str, node: str, with_repository: bool, report
     node_dir = framing / NODES_FOLDER / node
     index = framing / "nodes.md"
     repository = workshop / node if with_repository else None
-    for existing in [node_dir] + ([repository] if repository else []):
+    if adopt:
+        if not (node_dir / "atlas.md").is_file():
+            report.refuse(
+                "%s holds no atlas.md — --adopt declares content already in place.\n"
+                "        Move or import the node's documents there first (git mv, git subtree add), then\n"
+                "        run this again; to start a node from the template, drop --adopt." % node_dir
+            )
+    for existing in ([] if adopt else [node_dir]) + ([repository] if repository else []):
         if existing.exists():
             report.refuse(
                 "%s already exists.\n"
@@ -541,8 +554,10 @@ def add_node(corpus: Corpus, name: str, node: str, with_repository: bool, report
     if index.is_file() and re.search(r"^## `%s/`" % re.escape(node), index.read_text(encoding="utf-8"), re.M):
         report.refuse("nodes.md already carries a card for « %s »." % node)
 
+    today = date.today().isoformat()
     values = dict(
-        {"WORKSHOP": name, "NODE": node, "DATE": date.today().isoformat()},
+        {"WORKSHOP": name, "NODE": node, "DATE": today,
+         "STATE": ("adopted %s — fill in from its atlas" % today) if adopt else ("born %s; `[SETUP]` open" % today)},
         **checked_words(config, report),
     )
     templates = corpus.method / "templates"
@@ -550,8 +565,18 @@ def add_node(corpus: Corpus, name: str, node: str, with_repository: bool, report
     print("node      %s" % node_dir)
     print()
 
-    copy_template(templates / "node", node_dir, values, report)
-    report.did("node %s/ — atlas, todo, handoff, done/, _planning/" % corpus.relative(node_dir))
+    if adopt:
+        report.note("node %s/ adopted as it stands — nothing inside it written" % corpus.relative(node_dir))
+        # `tree.md`: a node's atlas says in its header that it is a node of this root, so a file opened
+        # on its own says where it belongs. Content brought from elsewhere was written as a root, and
+        # the header's wording is the workshop's language — so the root's name is what is looked for.
+        header = "\n".join((node_dir / "atlas.md").read_text(encoding="utf-8").splitlines()[:10])
+        if name not in header:
+            report.warn("%s/atlas.md: its header does not name %s — say it is a node of that root (tree.md)"
+                        % (corpus.relative(node_dir), name))
+    else:
+        copy_template(templates / "node", node_dir, values, report)
+        report.did("node %s/ — atlas, todo, handoff, done/, _planning/" % corpus.relative(node_dir))
 
     card = substitute((templates / "nodes" / "card.md").read_text(encoding="utf-8"), values)
     if index.is_file():
@@ -601,6 +626,9 @@ def main() -> int:
     parser.add_argument("--child", default=None, metavar="NODE",
                         help="add a node of that name to the EXISTING workshop <Name>, from a session of it (tree.md)")
     parser.add_argument("--repo", action="store_true", help="with --child: also create the node's code repository, named after it")
+    parser.add_argument("--adopt", action="store_true",
+                        help="with --child: the node's documents are already under nodes/<NODE>/ — moved or imported; "
+                             "write only its card and its declaration")
     parser.add_argument("--from", dest="origin", default=None,
                         help="framing folder of the workshop you are in (default: the current folder, "
                              "or the meta level when the root holds no workshop yet)")
@@ -640,7 +668,15 @@ def main() -> int:
     if args.child is not None:
         if args.repos:
             report.refuse("--child takes --repo, not --repos: a node has at most one repository, named after it.")
-        return add_node(corpus, name, args.child.strip(), args.repo, report)
+        if args.adopt and args.repo:
+            report.refuse(
+                "--adopt takes no --repo: it writes nothing but a card and a declaration. A repository the\n"
+                "        node already has is declared by hand — [nodes.<name>] repository, and its entry in\n"
+                "        [workshop] repositories (method/setup/CONTRACT.md § Adding a node)."
+            )
+        return add_node(corpus, name, args.child.strip(), args.repo, args.adopt, report)
+    if args.adopt:
+        report.refuse("--adopt goes with --child: it declares a node whose content is already in place.")
     if args.repo:
         report.refuse("--repo goes with --child; a workshop's repositories are given with --repos.")
 

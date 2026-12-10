@@ -190,6 +190,16 @@ root's `lint.toml`: the name added to `[nodes] names`, and when a repository is 
 `[nodes.<name>]` table and its entry in `[workshop] repositories`. Optionally the node's **code
 repository**, named after it, initialised like any other.
 
+**Adopting content already in place.** A node is not always born empty: its documents may be moved
+there from the root, or imported from a framing repository of their own — and `git subtree add`
+needs an empty prefix, so it cannot follow a skeleton. With `--adopt`, the order is the content
+first, then the declaration: the node's folder is **required**, holding an atlas, instead of refused;
+nothing inside it is written; the card and the declaration are, as above. The card's state says the
+node was adopted, and the report says what the installer cannot: a header of the atlas that does not
+name the root, which `tree.md` asks for. `--adopt` takes no `--repo` — a repository the node already
+has is declared by hand. Measured: both real cases paid for a skeleton thrown away at once, one by
+deleting it before an import, the other by replacing its `[SETUP]` in the same commit.
+
 ⚠ **The words the lint reads are the workshop's, not the template's.** A workshop is born with its
 templates and its `lint.toml` in one language, so the two agree; a node is born into a workshop that
 may have translated its vocabulary since. Three words of the skeleton are checked — the status of the

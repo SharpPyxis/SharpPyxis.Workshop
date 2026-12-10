@@ -129,6 +129,7 @@ read, which is what keeps this list short.
 | The last session was cut before it recorded anything | Say so. The state is then established from the disk, mechanically, and the trace of that session is looked for before its reasons are called lost. The work is not replayed |
 | A workshop is to be created | *"Create the workshop Ledger, with the repositories ledger.api and ledger.web."* The installer lays it out, so it matches every other one |
 | A node is to be added | *"Add the node billing to Ledger, with its repository."* The installer lays it out under the framing's `nodes/`, adds its card and its declaration, and prints the folder to add to the wiring — which you add last, after the handover |
+| A framing is to be split, or imported as a node | *"Split Ledger's framing: billing becomes a node."* The documents are moved — or imported — under `nodes/billing/` first, then the installer adopts them: the card and the declaration, nothing written inside the folder |
 | A repository is to be published | Say so. The private-to-public pass is a procedure rather than a case-by-case call |
 
 Passing a finding to a neighbor comes up whenever a subject overflows the workshop that is open;
