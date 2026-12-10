@@ -1,5 +1,7 @@
 # SharpPyxis.Workshop
 
+English · [Français](README.fr.md)
+
 A tracking method for one developer working with AI agents, on the seam between **agent memory**
 and **context engineering**.
 
