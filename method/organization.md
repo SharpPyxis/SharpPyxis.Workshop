@@ -283,6 +283,7 @@ Almost nothing here is read unconditionally. Each file states its own trigger in
 | `git.md` | Creating a repository, drawing a versioned / local boundary, preparing a publication |
 | `lint/` | Running the checks, or changing their configuration |
 | `setup/` | Creating a workshop |
+| `backup/` | Setting up the recovery backup, changing what it holds, or restoring a root from it |
 | `templates/` | Changing what a new workshop is created with |
 
 The instance declares its own files and their triggers, in `instance/index.md`. The method

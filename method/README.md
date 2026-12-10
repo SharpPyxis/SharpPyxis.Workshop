@@ -27,6 +27,7 @@ Three ideas run through everything here:
 | `git.md` | Repository creation, the versioned / local boundary, publication |
 | `lint/` | The checks, in one place, with per-workshop thresholds |
 | `setup/` | Creating a workshop: the contract, and the installer |
+| `backup/` | The recovery backup: what the remotes do not hold, kept up to date at every close, and how a root is restored from it |
 | `templates/` | What a new workshop is created with |
 | `VERSION` | Which version this copy is. Stamped into every workshop the installer creates; what the number promises is in the repository's readme, § *Versions and updates* |
 
