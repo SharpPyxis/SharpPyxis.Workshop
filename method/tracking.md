@@ -83,7 +83,7 @@ supplies the tense, and lets a later pivot be assessed document by document.
 ⚠ **A todo item citing a planning document is the normal case**: the item cites the document that
 carries its meaning. Only duplication between them is drift.
 
-⚠ **No loose `.md` at the root of a framing folder.** It is a planning document, in `_planning/` with a
+⚠ **No loose `.md` at the top of `_workspace/`.** It is a planning document, in `_planning/` with a
 status header, or its content belongs in a tensed document. The lint enforces this.
 
 ## `memories/handoff.md` — what is volatile

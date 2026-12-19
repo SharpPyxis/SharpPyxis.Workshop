@@ -79,12 +79,12 @@ Each workshop's editor workspace declares three kinds of folder:
 | --- | --- |
 | the meta level | **One entry, the copy itself** — not `method/` and `instance/` separately. It carries the entry point and the identity read at step 0 |
 | the workshop's repositories | The work itself — the repositories of its nodes included, in a workshop that has them |
-| the workshop's `_workspace/` | Its framing, root and nodes: one folder, since it is one repository |
+| the workshop's `_workspace/` | Its framing, trunk and nodes: one folder, since it is one repository |
 
 ⚠ **A workshop with nodes has one wiring, not one per node.** It lists every node's repository,
 because a folder absent from the list is out of reach: a node whose repository is missing is a node
 the session can read about and never open. What bounds the *reading* is not this list but the
-root's `nodes.md` and the request — declaring twelve repositories does not mean reading twelve
+trunk's `nodes.md` and the request — declaring twelve repositories does not mean reading twelve
 framings (`tree.md`). A rejected design had one wiring per node, which would have rebuilt inside one
 workshop the fragmentation the node exists to undo.
 
@@ -231,8 +231,8 @@ in the `git log` and in `done/`. The rest is split by **reading temporality**:
 - what is read *always* is a map — structure, vocabulary, index, reading order;
 - everything else is reached by a trigger stated in its own header.
 
-In a workshop with nodes the budget is the root's — the map, the instance's unconditional files,
-the root's documents and its `nodes.md` — because that is what every session reads. A node is not
+In a workshop with nodes the budget is the trunk's — the map, the instance's unconditional files,
+the trunk's documents and its `nodes.md` — because that is what every session reads. A node is not
 in the sum: it is read when the work calls for it, and bounded file by file so that opening one
 stays affordable (`tree.md`). The lever is the same one: what every session reads stays a map,
 and the nodes are what sits behind its triggers.

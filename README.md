@@ -192,7 +192,7 @@ folder holding its atlas, its todo and its handoff. This repository defines what
 are, and how one developer and their agents work inside them.
 
 A workshop too large for one framing splits it into **nodes**: the same documents once per part,
-and an index at the root saying when to open each. The root is read at every session, a node
+and an index saying when to open each. The trunk — the framing minus its nodes — is read at every session, a node
 only when the work calls for it — which is what one large framing could not afford and a dozen
 small workshops lost: the whole, always at hand, and the detail on demand.
 
@@ -270,7 +270,7 @@ projects/                        THE ROOT — you choose it. Not a repository, n
   independent framing are two workshops, however tempting it is to keep them together.
 - **A node is a folder inside `_workspace/nodes/`, holding an atlas of its own** — one part of a
   workshop too large for one framing, declared in the framing's `nodes.md`. It is not a
-  workshop, and the test above does not see it: the root is read at every start, a node when
+  workshop, and the test above does not see it: the trunk is read at every start, a node when
   the work calls for it. `method/tree.md` has the rest.
 
 ### What the layout is designed to prevent

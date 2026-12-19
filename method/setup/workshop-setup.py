@@ -404,7 +404,7 @@ def init_repository(repo: Path, message: str, report: Report) -> None:
 # The folder of the framing that holds its nodes, and nothing else — the same name the lint reads
 # (`tree.md`). A node under it cannot collide with the framing's own folders, which is why no node
 # name is reserved any more: the list that refused `done` and `memories` lost its reason the day
-# the nodes left the root.
+# the nodes left the top of the framing.
 NODES_FOLDER = "nodes"
 
 
@@ -479,7 +479,7 @@ def add_node(corpus: Corpus, name: str, node: str, with_repository: bool, adopt:
     for the same reason: the folder is inside a framing that already has a session, so no author
     other than that session is possible, and what is written is only what did not exist yet.
 
-    `adopt` declares a node whose content is already in place — moved there from the root, or
+    `adopt` declares a node whose content is already in place — moved there from the trunk, or
     imported by `git subtree add`, which needs an empty prefix and so cannot follow a skeleton. The
     folder is then required instead of refused, nothing inside it is written, and only the card and
     the declaration are. Both real cases measured paid for a skeleton thrown away at once."""
@@ -538,12 +538,12 @@ def add_node(corpus: Corpus, name: str, node: str, with_repository: bool, adopt:
 
     if adopt:
         report.note("node %s/ adopted as it stands — nothing inside it written" % corpus.relative(node_dir))
-        # `tree.md`: a node's atlas says in its header that it is a node of this root, so a file opened
-        # on its own says where it belongs. Content brought from elsewhere was written as a root, and
-        # the header's wording is the workshop's language — so the root's name is what is looked for.
+        # `tree.md`: a node's atlas says in its header that it is a node of this workshop, so a file opened
+        # on its own says where it belongs. Content brought from elsewhere was written as a trunk, and
+        # the header's wording is the workshop's language — so the workshop's name is what is looked for.
         header = "\n".join((node_dir / "atlas.md").read_text(encoding="utf-8").splitlines()[:10])
         if name not in header:
-            report.warn("%s/atlas.md: its header does not name %s — say it is a node of that root (tree.md)"
+            report.warn("%s/atlas.md: its header does not name %s — say it is a node of that workshop (tree.md)"
                         % (corpus.relative(node_dir), name))
     else:
         copy_template(templates / "node", node_dir, values, report)

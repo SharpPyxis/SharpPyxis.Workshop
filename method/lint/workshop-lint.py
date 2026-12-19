@@ -96,7 +96,7 @@ class Report:
 
 class NodeReport:
     """The same report, seen from one node: every line it prints names the node first, and the
-    counts stay the root's — one report, one exit code, whatever the number of nodes."""
+    counts stay the trunk's — one report, one exit code, whatever the number of nodes."""
 
     def __init__(self, report: Report, node: str) -> None:
         self.report = report
@@ -140,17 +140,17 @@ class Layout:
         self.instance = (self.meta / "instance") if self.meta else None
         self.method_is_working_copy = self._method_inside_workshop() is not None
         self.method = self._find_method()
-        # tree.md: a framing split into nodes. The framing the checks are pointed at is always
-        # the root — the folder holding lint.toml — and a node is seen through `for_node`.
+        # tree.md: a framing split into nodes. The checks are always pointed at the framing
+        # folder — the one holding lint.toml — and a node is seen through `for_node`.
         self.node = None
-        self.root_framing = framing
+        self.trunk_framing = framing
         self.family = []   # declared node names, visible from every scope
 
     def for_node(self, name: str):
         """The same corpus seen from one node. The framing becomes the node's folder — every
-        check that reads `layout.framing` then reads the node — while the root stays reachable
-        for what resolves against it: a bare citation falls back to the root, a narrative of a
-        sibling is cited by its path from the root."""
+        check that reads `layout.framing` then reads the node — while the trunk stays reachable
+        for what resolves against it: a bare citation falls back to the trunk, a narrative of a
+        sibling is cited by its path from the framing folder."""
         inner = copy.copy(self)
         inner.framing = self.framing / NODES_FOLDER / name
         inner.node = name
@@ -334,7 +334,7 @@ def git_blobs(repository: Path, path: str, window: int) -> list:
 
     # ⚠ `git log -- path` reads the path from the current folder; `cat-file --batch` reads
     # `<rev>:<path>` from the REPOSITORY ROOT. Run from a node, the second would silently fetch
-    # the root's file of the same name — the root's todo in place of the node's.
+    # the trunk's file of the same name — the trunk's todo in place of the node's.
     prefix = git(repository, "rev-parse", "--show-prefix")
     inside = prefix.stdout.strip() if prefix and prefix.returncode == 0 else ""
     query = "".join("%s:%s%s\n" % (rev, inside, path) for rev in revisions)
@@ -456,7 +456,7 @@ def check_growth(cfg, layout, report) -> None:
 
 # The folder of the framing that holds its nodes, and nothing else (tree.md). Fixed by the method
 # like `nodes.md`, which lists it: the installer writes it and this check reads it, and neither
-# reads prose. Keeping the nodes out of the framing's root is what keeps them from interleaving
+# reads prose. Keeping the nodes out of the top of the framing is what keeps them from interleaving
 # with `done/`, `memories/` and the long-form folder — measured on fifteen nodes, which sorted
 # between the three — and what lets a framing add a folder of its own without it being read as a
 # node.
@@ -472,7 +472,7 @@ def node_folders(framing: Path) -> list:
 
 
 def stray_nodes(framing: Path) -> list:
-    """Sub-folders of the framing's root that hold an atlas: a node that sits outside `nodes/` —
+    """Sub-folders at the top of the framing that hold an atlas: a node that sits outside `nodes/` —
     the earlier disposition, or a framing carried over from a workshop of its own."""
     return sorted(
         p.name for p in framing.iterdir()
@@ -497,13 +497,13 @@ def node_cards(lines) -> dict:
 
 
 def node_config(cfg: dict, name: str) -> dict:
-    """The root's configuration, seen from one node: the same keys — the method's defaults or the
+    """The trunk's configuration, seen from one node: the same keys — the method's defaults or the
     workshop's measured ones — with the node's own tables on top, key by key. `[nodes.<name>.sizes]`
-    is the intended case, a node that measured its own thresholds. Any section of the root can be
+    is the intended case, a node that measured its own thresholds. Any section of the trunk's can be
     overridden the same way — `[nodes.<name>.todo]`, `[nodes.<name>.framing]` — because a node
     carried over from a workshop of its own arrives with its vocabulary and its dated files, and
-    the root's keys applied to it produced forty-six failures of that one origin on fifteen nodes.
-    ⚠ What a node overrides, it declares; the override is the exception, the root's keys the rule."""
+    the trunk's keys applied to it produced forty-six failures of that one origin on fifteen nodes.
+    ⚠ What a node overrides, it declares; the override is the exception, the trunk's keys the rule."""
     own = cfg.get("nodes", {}).get(name, {})
     inner = dict(cfg)
     if isinstance(own, dict):
@@ -520,7 +520,7 @@ def check_nodes(cfg, layout, report) -> list:
     the tree in silence. Returns the nodes the per-node checks will run on.
 
     ⚠ A workshop without nodes gets a line too. Silence cannot be told apart from a check that
-    did not run — and a `nodes.md`, a `nodes/` or a folder of the root holding an atlas that
+    did not run — and a `nodes.md`, a `nodes/` or a folder at the top of the framing holding an atlas that
     nothing declares is exactly the case this check exists for."""
     section = cfg.get("nodes")
     index = layout.framing / "nodes.md"
@@ -560,7 +560,7 @@ def check_nodes(cfg, layout, report) -> list:
             report("FAIL", "nodes: %s declared, no %s/%s/ folder" % (name, NODES_FOLDER, name))
             failures += 1
         elif not (layout.framing / NODES_FOLDER / name / "atlas.md").is_file():
-            report("FAIL", "nodes: %s/%s/ holds no atlas — a node carries the same documents as the root" % (NODES_FOLDER, name))
+            report("FAIL", "nodes: %s/%s/ holds no atlas — a node carries the same documents as the trunk" % (NODES_FOLDER, name))
             failures += 1
     for name in cards:
         if name not in names:
@@ -572,7 +572,7 @@ def check_nodes(cfg, layout, report) -> list:
             failures += 1
     for name in strays:
         # The earlier disposition, or a framing carried over whole: a node lives in nodes/, and a
-        # folder of the root holding an atlas is read by nobody — a second framing in silence.
+        # folder at the top of the framing holding an atlas is read by nobody — a second framing in silence.
         report("FAIL", "nodes: %s/ holds an atlas outside %s/ — move it to %s/%s/ and declare it" % (name, NODES_FOLDER, NODES_FOLDER, name))
         failures += 1
     for name, block in cards.items():
@@ -598,7 +598,7 @@ def check_nodes(cfg, layout, report) -> list:
     if failures == 0:
         report("OK", "nodes: %d declared, each with its card and its folder; cards carry %s" % (len(names), " / ".join(rows)))
 
-    # What opening the heaviest costs, on top of the root's budget — information, not a verdict.
+    # What opening the heaviest costs, on top of the trunk's budget — information, not a verdict.
     bootstrap = cfg.get("bootstrap", {})
     files = bootstrap.get("framing_files", list(cfg.get("sizes", {}).keys()))
     ratio = bootstrap.get("chars_per_token", 3.5)
@@ -608,7 +608,7 @@ def check_nodes(cfg, layout, report) -> list:
     }
     if costs:
         heaviest = max(costs, key=costs.get)
-        report("OK", "nodes: opening %s costs %d characters (~%d tokens), the heaviest — on top of the root's budget"
+        report("OK", "nodes: opening %s costs %d characters (~%d tokens), the heaviest — on top of the trunk's budget"
                % (heaviest, costs[heaviest], round(costs[heaviest] / ratio)))
     return live
 
@@ -635,7 +635,7 @@ def check_bootstrap_load(cfg, layout, report) -> None:
             transverse_chain.append(layout.instance / name)
     own_chain = [layout.framing / name for name in section.get("framing_files", list(cfg.get("sizes", {}).keys()))]
     if cfg.get("nodes"):
-        # The index of the nodes is read at every start, with the root's three documents.
+        # The index of the nodes is read at every start, with the trunk's three documents.
         own_chain.append(layout.framing / "nodes.md")
     chain = transverse_chain + own_chain
 
@@ -690,9 +690,9 @@ def check_planning(cfg, layout, report) -> None:
 
     todo_text = "\n".join(read_text(layout.framing / n) for n in todo_names(cfg))
     if layout.node:
-        # The root is the family's common ground: its pieces of work are citable from every node.
+        # The trunk is the family's common ground: its pieces of work are citable from every node.
         todo_text += "\n" + "\n".join(
-            read_text(layout.root_framing / n) for n in todo_names(cfg) if (layout.root_framing / n).is_file()
+            read_text(layout.trunk_framing / n) for n in todo_names(cfg) if (layout.trunk_framing / n).is_file()
         )
     for path in documents:
         head = read_lines(path)[:8]
@@ -716,9 +716,9 @@ def check_root_files(cfg, layout, report) -> None:
         known.add("nodes.md")
     strays = [p for p in sorted(layout.framing.glob("*.md")) if p.name not in known]
     if not strays:
-        report("OK", "framing root: no parallel document")
+        report("OK", "framing folder: no parallel document at its top")
     for path in strays:
-        report("FAIL", "framing root: %s outside the convention — file it away or absorb it" % path.name)
+        report("FAIL", "framing folder: %s at its top, outside the convention — file it away or absorb it" % path.name)
 
 
 def todo_names(cfg) -> list:
@@ -883,16 +883,16 @@ def check_delivered(cfg, layout, report) -> set:
         for index, line in enumerate(read_lines(document)):
             for owner, name in pattern.findall(line):
                 # `nodes/billing/done/X.md` is a narrative of the node `billing`, cited by its path
-                # from the framing root and resolved there from anywhere in the framing;
-                # `done/X.md` is one of the current scope, then of the root — the family's common
+                # from the framing folder and resolved there from anywhere in the framing;
+                # `done/X.md` is one of the current scope, then of the trunk — the family's common
                 # ground, visible from every node. A prefix naming no node is a dangling path.
                 if owner:
                     label = "%s/%s/%s/%s" % (NODES_FOLDER, owner, folder.name, name)
-                    found = owner in layout.family and (layout.root_framing / NODES_FOLDER / owner / folder.name / name).is_file()
+                    found = owner in layout.family and (layout.trunk_framing / NODES_FOLDER / owner / folder.name / name).is_file()
                 else:
                     label = "%s/%s" % (folder.name, name)
                     found = (folder / name).is_file() or (
-                        layout.node is not None and (layout.root_framing / folder.name / name).is_file()
+                        layout.node is not None and (layout.trunk_framing / folder.name / name).is_file()
                     )
                 cited.add(label)
                 if not found:
@@ -909,16 +909,16 @@ def check_cited_tags(cfg, layout, report, tags, delivered, family=None) -> None:
     it against one that closes. A dead tag stays readable, plausible, and wrong.
 
     In a workshop with nodes a tag is unique within its node, so a citation says which node it
-    means: `billing:[RELEASE]` names a node, `:[RELEASE]` the root, and a bare `[RELEASE]` is read
-    in the scope where it is written, then in the root — the family's common ground, visible from
+    means: `billing:[RELEASE]` names a node, `:[RELEASE]` the trunk, and a bare `[RELEASE]` is read
+    in the scope where it is written, then in the trunk — the family's common ground, visible from
     every node; a sibling's tags are not. A qualified citation that resolves nowhere FAILS, like an
     addressed one below: the form is unambiguous, so it cannot be a turn of phrase. A bare one
     stays a WARN, as everywhere else."""
     family = family or {"": (tags, delivered)}
-    root_tags, root_delivered = family.get("", (tags, delivered))
+    trunk_tags, trunk_delivered = family.get("", (tags, delivered))
     known = set(tags) | set(delivered)
     if layout.node:
-        known |= set(root_tags) | set(root_delivered)
+        known |= set(trunk_tags) | set(trunk_delivered)
     # A framing that talks about the method writes the placeholder rather than a tag. Leaving
     # it to each workshop's configuration would mean every adopter meets the same false
     # positive and declares the same exception.
@@ -977,7 +977,7 @@ def check_cited_tags(cfg, layout, report, tags, delivered, family=None) -> None:
     # produces that state mechanically — the todo is corrected, the narrative keeps its original
     # name, and every citation of the old address goes on resolving. FAIL rather than WARN: the
     # form is unambiguous, so unlike a bare tag it cannot be a turn of phrase.
-    open_tags = set(tags) | (set(root_tags) if layout.node else set())
+    open_tags = set(tags) | (set(trunk_tags) if layout.node else set())
     names = "|".join(re.escape(name) for name in todo_names(cfg))
     addressed = re.compile(r"`?(?:%s)`?\s*§\s*`?\[([A-Z][A-Z0-9-]*)\]`?" % names)
     counted, misplaced = 0, {}
@@ -1028,7 +1028,7 @@ def framing_documents(cfg, layout) -> list:
         if ".git" in path.parts:
             continue
         # A node's documents are checked from the node, with its own tags and narratives; read
-        # from the root they would be cited tags that exist nowhere.
+        # from the trunk they would be cited tags that exist nowhere.
         if layout.node is None and path.relative_to(layout.framing).parts[0] == NODES_FOLDER:
             continue
         if any(path.match(pattern) for pattern in excluded):
@@ -1045,11 +1045,11 @@ class Resolver:
         self.layout = layout
         roots = [layout.framing, layout.workshop, layout.root]
         if layout.node:
-            # A document of the root is cited from a node by its path from the framing root —
+            # A document of the trunk is cited from a node by its path from the framing folder —
             # `_planning/i18n.md` — the one form the narratives already use. Without this root
             # the node's resolver saw the node, the workshop and the corpus, never the framing it
             # sits in: measured as a dangling location on a real node.
-            roots.insert(1, layout.root_framing)
+            roots.insert(1, layout.trunk_framing)
         if layout.meta:
             roots.append(layout.meta)
         for extra in cfg.get("references", {}).get("extra_roots", []):
@@ -1950,9 +1950,9 @@ def main(argv) -> int:
     if layout.instance is None:
         report("WARN", "instance not found by layout — the identity slot cannot be measured")
 
-    # tree.md: the root first, then each declared node with the same checks and the same keys,
+    # tree.md: the trunk first, then each declared node with the same checks and the same keys,
     # its lines prefixed by its name. Citations come last, once every scope's tags are known —
-    # the root may cite a node's, a node the root's.
+    # the trunk may cite a node's, a node the trunk's.
     nodes = check_nodes(config, layout, report)
     scopes = [(config, layout, report)] + [
         (node_config(config, name), layout.for_node(name), NodeReport(report, name)) for name in nodes

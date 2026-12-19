@@ -197,7 +197,7 @@ réparti sur plusieurs dépôts, ou une seule bibliothèque indépendante. Chaqu
 les ateliers, et comment un développeur et ses agents y travaillent.
 
 Un atelier trop grand pour un seul cadrage le découpe en **nœuds** : les mêmes documents, une fois
-par partie, et un index à la racine qui dit quand ouvrir chacun. La racine se lit à chaque session,
+par partie, et un index qui dit quand ouvrir chacun. Le tronc — le cadrage sans ses nœuds — se lit à chaque session,
 un nœud seulement quand le travail le demande. C'est ce qu'un grand cadrage unique ne pouvait pas se
 permettre, et ce qu'une douzaine de petits ateliers avaient perdu : l'ensemble toujours à portée, et
 le détail à la demande.
@@ -275,7 +275,7 @@ projets/                         LA RACINE — vous la choisissez. Pas un dépô
   cadrages indépendants font deux ateliers, quelle que soit la tentation de les garder ensemble.
 - **Un nœud est un dossier dans `_workspace/nodes/`, qui porte son propre atlas** : une partie d'un
   atelier trop grand pour un seul cadrage, déclarée dans le `nodes.md` du cadrage. Ce n'est pas un
-  atelier, et le test ci-dessus ne le voit pas : la racine se lit à chaque démarrage, un nœud quand
+  atelier, et le test ci-dessus ne le voit pas : le tronc se lit à chaque démarrage, un nœud quand
   le travail le demande. `method/tree.md` dit le reste.
 
 ### Ce que la disposition est faite pour empêcher

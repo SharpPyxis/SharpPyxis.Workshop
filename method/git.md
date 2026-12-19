@@ -37,7 +37,7 @@ framing rides along in code commits, its history mixes with releases, and it is 
 anyone working from a sibling repository of the same workshop.
 
 **And it is one repository for the whole framing, nodes included.** A node is a folder inside it,
-never a repository of its own (`tree.md`): a decision that touches the root and three nodes is then
+never a repository of its own (`tree.md`): a decision that touches the trunk and three nodes is then
 one commit, and the framing's `git log` stays the one factual record for the whole tree. ⚠ Measured
 the other way: a family framed as thirteen repositories paid one decision of doctrine with three
 commits in three framing repositories, and nothing tied the three together. A commit that touches a

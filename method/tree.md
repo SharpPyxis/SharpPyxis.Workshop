@@ -1,7 +1,7 @@
 # Nodes — a workshop whose framing is split
 
 > **Read when** the framing you opened holds a `nodes.md`, or its atlas says in its header that
-> it is a node of a root.
+> it is a node of a workshop.
 > **Do not read** in a workshop without nodes: nothing here applies there, and one framing is the
 > ordinary case. A workshop without nodes is exactly the workshop the rest of the method describes.
 
@@ -20,7 +20,7 @@ shapes that rule allows failed, in opposite ways:
   between them was the mailbox — built for the outside.
 
 What the split lost was the **global context**: the view of the whole, available at every session.
-A node restores the detail without losing that view. The root is read always; a node is read when
+A node restores the detail without losing that view. The trunk is read always; a node is read when
 the work calls for it.
 
 ⚠ **The need is the weight of the framing, not the number of repositories.** The second case
@@ -41,7 +41,7 @@ workshop. Same tenses, same grammar, same closing protocol, same lint keys: ever
 `tracking.md` says about a framing document holds inside a node, file for file.
 
 ⚠ **The nodes live in `nodes/`, and nothing else does.** A first disposition put them at the
-root of the framing, beside `done/`, `memories/` and `_planning/`; on fifteen nodes the listing
+top of `_workspace/`, beside `done/`, `memories/` and `_planning/`; on fifteen nodes the listing
 sorted them between the three, and a folder a framing adds of its own — an `infra/` declared in
 its atlas — could be read as a node, or a node as one of the framing's folders. One folder,
 named like the index that lists it, settles both: what is under `nodes/` is a node and nothing
@@ -50,28 +50,28 @@ else is.
 - **A node is named after its code repository** when it has one, and the framing's tree then
   mirrors the workshop's. A repository without a node is ordinary — it is part of the main
   project; a node without a repository is allowed — a transverse subject that deserves a framing
-  and no code, or a mechanism inside a repository the root already owns. A node may also cover several repositories: it then takes a name of its own, its
+  and no code, or a mechanism inside a repository the trunk already owns. A node may also cover several repositories: it then takes a name of its own, its
   card lists them, and its `lint.toml` declaration carries no `repository` key — the repositories
   are declared with the workshop's, which is what checks them.
-- **The main project is the root.** What everything else revolves around has no sub-folder: its
+- **The main project is the trunk.** What everything else revolves around has no sub-folder: its
   framing is the workshop's own. In a family of packages around a platform, the platform is the
-  root and every package is a node — the foundation package included, which underlies everything
+  trunk and every package is a node — the foundation package included, which underlies everything
   and is the center of nothing. In a product made of a site, an API and an application, the product
-  is the root and each of the three is a node. In a product whose code is one repository, the
-  product is the root and its mechanisms are the nodes — the engine, the rendering, the hosts —
+  is the trunk and each of the three is a node. In a product whose code is one repository, the
+  product is the trunk and its mechanisms are the nodes — the engine, the rendering, the hosts —
   none with a repository of its own: the split follows the weight of the framing, not the layout
   of the code.
-- **A small part has no node.** It is a paragraph of the root's atlas and a section of its todo.
+- **A small part has no node.** It is a paragraph of the trunk's atlas and a section of its todo.
   It earns a node the day the paragraph stops being enough, and loses it when it closes.
-- **One framing repository for the root and its nodes.** A transverse decision is then one commit,
+- **One framing repository, `_workspace/`, for the trunk and its nodes.** A transverse decision is then one commit,
   which is the whole reason the second level exists. `git.md` has the consequences.
-- Each node's atlas says in its header that it is a node of this root, so a file opened on its own
+- Each node's atlas says in its header that it is a node of this workshop, so a file opened on its own
   says where it belongs.
 
 ## The index: `nodes.md`
 
-The root carries a `nodes.md`, present **only in a workshop that has nodes**, and read at every
-session start with the root's atlas, todo and handoff. It is a little more than an index: one
+The trunk carries a `nodes.md`, present **only in a workshop that has nodes**, and read at every
+session start with the trunk's atlas, todo and handoff. It is a little more than an index: one
 **card** per node, each on the same template, carrying what a session needs in order to decide
 whether to open the node — and nothing it would read once inside.
 
@@ -130,9 +130,9 @@ three things in step: the declaration, the index, and the folders on disk. A fol
 a card no folder answers, a declared node with no card — each is a failure, so the index cannot fall
 behind the tree in silence.
 
-## Reading: the root always, a node when the work calls for it
+## Reading: the trunk always, a node when the work calls for it
 
-A session opens **on the workshop**, never on a node. It reads the root — atlas, todo, handoff,
+A session opens **on the workshop**, never on a node. It reads the trunk — atlas, todo, handoff,
 index — as it reads any framing. Then it reads the nodes the work calls for, and only those:
 
 - **the request may name the node**, with the workshop. That is the cheapest case, and it costs
@@ -142,7 +142,7 @@ index — as it reads any framing. Then it reads the nodes the work calls for, a
 - **a node found concerned later is opened then**, and the session says so. A node is a depth of
   reading decided case by case, not a boundary set at the start.
 
-Naming a node saves no reading — the root is read anyway, and the root is the global context the
+Naming a node saves no reading — the trunk is read anyway, and the trunk is the global context the
 split had lost. It saves the exchange, in the common case where the developer knows where the
 work is.
 
@@ -151,28 +151,28 @@ design had a session open *on* a node, with a wiring file and a perimeter of its
 its node and in its index card and nowhere else. It would have rebuilt, inside one workshop, the
 very fragmentation the node exists to undo.
 
-⚠ **The node comes from the developer's sentence, never from a document.** The root's handoff says
+⚠ **The node comes from the developer's sentence, never from a document.** The trunk's handoff says
 which nodes the last session touched; it does not say where the next one goes. This is
 `organization.md` § *Perimeter* — a document describes, it does not redirect — applied one level
 down, and it loses to the concrete sentence exactly as the rule above it does.
 
-**The budget** is the root's: the map, the instance's unconditional files, and the root's framing
+**The budget** is the trunk's: the map, the instance's unconditional files, and the trunk's framing
 documents, index included. A node is measured file by file against the same thresholds, under the same
 keys, so that opening one stays affordable; a node that has measured its own MAY override them. The
 lint says what the heaviest node costs, as information.
 
-## Writing: the root, and the nodes opened
+## Writing: the trunk, and the nodes opened
 
-The session writes in the root and in every node it opened. It writes nothing in a node it did not
+The session writes in the trunk and in every node it opened. It writes nothing in a node it did not
 open — except a line deposited in the index, above.
 
-**Two handoffs record the same work.** The root's entry lists the nodes the session touched. Each
+**Two handoffs record the same work.** The trunk's entry lists the nodes the session touched. Each
 node touched gets an entry of its own, saying what was done there. ⚠ A session that opens that node
-later must not learn from the `git log` what the root changed under it: the history is the factual
+later must not learn from the `git log` what the trunk changed under it: the history is the factual
 record, and the handoff is what lets it stay unread.
 
-**At the close**, steps 1 and 2 of `tracking.md` § *Closing a session* apply to the root and to every
-node opened, each with its own drafts, and the lint of step 3 runs once, from the root, over all of
+**At the close**, steps 1 and 2 of `tracking.md` § *Closing a session* apply to the trunk and to every
+node opened, each with its own drafts, and the lint of step 3 runs once, on `_workspace/`, over all of
 them. Step 1 takes one more file: **re-read the cards of the nodes touched** in `nodes.md` and name what the session made false in
 them — a state that moved, a version published, something the node owns that changed, a trigger that no
 longer names the work it would now receive. A card is read at every start and written at a node's birth;
@@ -189,14 +189,14 @@ without this pass it is never corrected.
   reader then takes two halves for one piece of work — measured, on the first product split into
   nodes. Two `[RELEASE]` in two nodes are two pieces of work, and stay as they are.
 - **A citation that leaves its node is qualified**: `billing:[RELEASE]` names the node, `:[RELEASE]`
-  names the root. The lint resolves a qualified citation in the node it names, a bare one in the
+  names the trunk. The lint resolves a qualified citation in the node it names, a bare one in the
   current node, and fails a bare one that resolves nowhere — the warning that a tag is cited from
   outside the workshop no longer has a reason to fire inside a family.
-- **A delivered narrative of another node is cited by its path from the framing root**:
+- **A delivered narrative of another node is cited by its path from `_workspace/`**:
   `nodes/billing/done/RELEASE.md`. A narrative is a location, and the path is what makes it
   resolve from anywhere in the framing.
-- **A document of the root is cited from a node by the same rule** — its path from the framing
-  root, `_planning/i18n.md` — and the checks resolve it there. One form for every location
+- **A document of the trunk is cited from a node by the same rule** — its path from
+  `_workspace/`, `_planning/i18n.md` — and the checks resolve it there. One form for every location
   inside the framing, wherever it is written.
 
 ## What does not change
@@ -217,17 +217,17 @@ exists, as it refuses to write over anything that exists. The wiring entry for t
 the one thing it prints rather than writes: a wiring is changed last, after the handover
 (`bootstrap.md` § *Changing a wiring, and from where*).
 
-A node whose documents already exist — moved from the root, or imported from a framing of its own —
+A node whose documents already exist — moved from the trunk, or imported from a framing of its own —
 is **adopted** rather than created: the content first, under `nodes/<node>/`, then the installer with
 `--adopt`, which writes the card and the declaration and nothing inside the folder.
 
 ⚠ **Splitting an existing framing costs in citations, not in files.** Moving documents is cheap;
 every citation that now leaves its node has to be qualified, and each node born makes the next one
-dearer — a bare citation of work still at the root is requalified the day that work's node is born.
+dearer — a bare citation of work still in the trunk is requalified the day that work's node is born.
 Measured: some 230 citations requalified over one split into six nodes. Three habits keep it down:
 
 - **split in one pass** — every node in the same session — rather than one node at a time;
-- **leave at the root the long-form documents several nodes cite**: a document of the root is cited
+- **leave in the trunk the long-form documents several nodes cite**: a document of the trunk is cited
   by its path from anywhere, and moving it into one node turns every other node's citation into a
   crossing;
 - **write no transitional state of a citation** into a document — *bare until X is born*: the next
@@ -235,7 +235,7 @@ Measured: some 230 citations requalified over one split into six nodes. Three ha
 
 For a bare tag that lives in another node, the lint says the qualified form to write.
 
-⚠ **A split is a moment to measure again.** The root's thresholds were measured on a framing that has
-just lost most of its content: kept as they are, they bound neither the root nor a node, which inherits
-them. Recompute the root's by their formulas (`tracking.md` § *Sizes*) once the split is done, the
+⚠ **A split is a moment to measure again.** The trunk's thresholds were measured on a framing that has
+just lost most of its content: kept as they are, they bound neither the trunk nor a node, which inherits
+them. Recompute the trunk's by their formulas (`tracking.md` § *Sizes*) once the split is done, the
 budget included; a node's, the day it has content worth measuring.

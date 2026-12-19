@@ -173,29 +173,29 @@ not exist yet. What exists at the node's level is refused exactly as a workshop'
 refused at creation: the folder, the card, the declaration, the repository.
 
 **What must be produced.** The node's framing folder under the framing's `nodes/` — created with
-the first node — from a template holding the same documents as a root minus its configuration:
+the first node — from a template holding the same documents as the trunk minus its configuration:
 atlas, todo, handoff, the delivered-narrative and long-form folders — created empty and from the
 start, for the reason given above. The node's **card** in the
-root's `nodes.md`, appended, or the file created with the first card; the card carries the two rows
+trunk's `nodes.md`, appended, or the file created with the first card; the card carries the two rows
 the method fixes, with placeholders the node's `[SETUP]` says to fill. The **declaration** in the
-root's `lint.toml`: the name added to `[nodes] names`, and when a repository is created, its
+trunk's `lint.toml`: the name added to `[nodes] names`, and when a repository is created, its
 `[nodes.<name>]` table and its entry in `[workshop] repositories`. Optionally the node's **code
 repository**, named after it, initialised like any other.
 
 **Adopting content already in place.** A node is not always born empty: its documents may be moved
-there from the root, or imported from a framing repository of their own — and `git subtree add`
+there from the trunk, or imported from a framing repository of their own — and `git subtree add`
 needs an empty prefix, so it cannot follow a skeleton. With `--adopt`, the order is the content
 first, then the declaration: the node's folder is **required**, holding an atlas, instead of refused;
 nothing inside it is written; the card and the declaration are, as above. The card's state says the
 node was adopted, and the report says what the installer cannot: a header of the atlas that does not
-name the root, which `tree.md` asks for. `--adopt` takes no `--repo` — a repository the node already
+name the workshop, which `tree.md` asks for. `--adopt` takes no `--repo` — a repository the node already
 has is declared by hand. Measured: both real cases paid for a skeleton thrown away at once, one by
 deleting it before an import, the other by replacing its `[SETUP]` in the same commit.
 
 ⚠ **The words the lint reads are the workshop's, not the template's.** A workshop is born with its
 templates and its `lint.toml` in one language, so the two agree; a node is born into a workshop that
 may have translated its vocabulary since. Three words of the skeleton are checked — the status of the
-`[SETUP]`, and the two rows of the card — and each is taken from the root's declaration: the **first**
+`[SETUP]`, and the two rows of the card — and each is taken from the trunk's declaration: the **first**
 of `[todo] statuses`, and `[nodes] card_rows`, which names exactly two rows or is refused. Without a
 declaration, the method's words. The prose around them stays as shipped: it is written to be deleted.
 Measured the other way: a framing written in French failed the lint at the birth of every node.

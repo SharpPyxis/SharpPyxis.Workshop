@@ -9,7 +9,7 @@ shipped so that adopting the method does not start with writing a tool.
 
 ⚠ **One implementation, and only one.** This method exists partly because the same lint was
 found in two divergent forks — 269 lines against 198, with 77 in common — and absent from a
-third workshop, precisely the one where an unfiled document was sitting at the root of a framing
+third workshop, precisely the one where an unfiled document was sitting at the top of a framing
 folder against a rule the other two enforced. Shipping a second implementation would reproduce
 that fault by design. A workshop that cannot run the reference implementation reimplements from
 **this file**, not from that code.
@@ -29,7 +29,8 @@ method under other names.
 | the meta level | the folder under the root holding **`method/organization.md` and `instance/`** — that pair is the whole test |
 | the instance | `instance/` inside the meta level |
 | the method | `method/` inside the meta level — **except** in a workshop that contains the method itself, where the working copy prevails |
-| a node | a declared sub-folder of the framing's `nodes/`, holding an atlas (`tree.md`); the framing the checks are pointed at is always the root, the one holding `lint.toml` |
+| a node | a declared sub-folder of the framing's `nodes/`, holding an atlas (`tree.md`); the checks are always pointed at the framing folder, the one holding `lint.toml`, and see the nodes from there |
+| the trunk | in a workshop with nodes, the framing folder minus its nodes |
 
 ⚠ The meta-level rule used to read *"the workshop that also hosts the instance"*, and it was
 wrong in a way only another machine could reveal. It was inferred from the one corpus where the
@@ -151,7 +152,7 @@ changed default loses the check entirely, with nothing in the report to say so. 
 method's own workshop, which has no long-form folder and whose report said nothing about it for
 as long as the check existed.
 
-**No stray document at the root of the framing folder.** A scoping document sitting beside the
+**No stray document at the top of the framing folder.** A scoping document sitting beside the
 atlas is read by nobody and contradicts it in silence. Either it is a planning document and it
 goes in the long-form folder with a status header, or its content belongs in one of the tensed
 documents.
@@ -337,16 +338,16 @@ the next close clears it.
 ## Nodes — a framing split in one level
 
 `tree.md` lets a workshop too large for one framing split it into **nodes**, each a sub-folder of
-the framing's `nodes/` holding the same documents, with a `nodes.md` at the root saying when to open
-each. The checks are pointed at the root — the folder holding `lint.toml` — and they see the nodes
+the framing's `nodes/` holding the same documents, with a `nodes.md` in the trunk saying when to open
+each. The checks are pointed at the framing folder — the one holding `lint.toml` — and they see the nodes
 from there.
 
 **Declared, never discovered.** `[nodes] names` lists them. Three things are held in step, and each
 mismatch is a `FAIL`: a declared node without its folder under `nodes/`, or with a folder holding no
 atlas; a sub-folder of `nodes/` that nothing declares; a declared node without its card in
 `nodes.md`; a card that names no declared node; a `nodes.md` or a `nodes/` with no `[nodes]` at all.
-And a folder of the framing's **root** holding an atlas is a `FAIL` whatever `[nodes]` says: it is a
-node outside `nodes/` — the earlier disposition, or a framing carried over whole — and from the root
+And a folder at the **top** of the framing holding an atlas is a `FAIL` whatever `[nodes]` says: it is a
+node outside `nodes/` — the earlier disposition, or a framing carried over whole — and from the trunk
 it is read by nobody. ⚠ A workshop without nodes gets one `OK` line saying so — silence cannot be
 told apart from a check that did not run, and a stray `nodes.md` or an undeclared folder is exactly
 the case this check exists for.
@@ -357,36 +358,36 @@ the local equivalents the workshop declares in `[nodes] card_rows`. A card lacki
 they are what the reading decision needs. The other rows are the node's own and are not read — a
 rule there would assume what a node is.
 
-**The socle runs once per node, with the root's keys.** Handoff, todo, sizes, growth, long-form
+**The socle runs once per node, with the trunk's keys.** Handoff, todo, sizes, growth, long-form
 folder, stray documents, grammar, item prefixes, delivered narratives, cited tags, header dates and
 citations — the same checks, the same thresholds, each line of the report prefixed with the node's
 name. A node that has measured its own thresholds overrides them in `[nodes.<name>.sizes]`, and any
-section of the root can be overridden the same way, key by key — `[nodes.<name>.todo]` for a status
+section of the trunk's can be overridden the same way, key by key — `[nodes.<name>.todo]` for a status
 vocabulary of its own, `[nodes.<name>.framing]` for its dated files. ⚠ Measured on fifteen nodes
-carried over from workshops of their own: the root's vocabulary and dated files applied to them
+carried over from workshops of their own: the trunk's vocabulary and dated files applied to them
 produced forty-six failures of that one origin. The override is the exception a node declares; the
-root's keys stay the rule. The root's documents are walked without the nodes', and each node's
-without the root's: a tag is unique **within its node**, so a node's tags read from the root would
+trunk's keys stay the rule. The trunk's documents are walked without the nodes', and each node's
+without the trunk's: a tag is unique **within its node**, so a node's tags read from the trunk would
 be tags that exist nowhere.
 
-**Citations cross nodes by a qualifier, and bare ones fall back to the root.** `billing:[RELEASE]`
-resolves in the node `billing`, `:[RELEASE]` in the root, and a qualified citation that resolves
+**Citations cross nodes by a qualifier, and bare ones fall back to the trunk.** `billing:[RELEASE]`
+resolves in the node `billing`, `:[RELEASE]` in the trunk, and a qualified citation that resolves
 nowhere — no such node, no such tag there — is a `FAIL`, as an addressed citation is: the form is
 unambiguous, so it cannot be a turn of phrase. A bare `[RELEASE]` resolves in the scope where it is
-written, **then in the root** — the family's common ground, visible from every node; a sibling's
+written, **then in the trunk** — the family's common ground, visible from every node; a sibling's
 tags are not — and stays a `WARN` when it resolves nowhere, as everywhere else. When the tag lives
 in a sibling, the `WARN` names the qualified form to write: that is the commonest orphan of a
 split, and the family already knows where it lives. A delivered
 narrative follows the same rule: `nodes/billing/done/RELEASE.md` resolves in that node from anywhere,
-`done/RELEASE.md` in the current scope then in the root. ⚠ The fallback is what keeps `:[TAG]`
-rare: it is needed only where the root's tag is shadowed by the node's own, and a bare citation
-then means the node's. **A document of the root is cited from a node by its path from the framing
-root** — `_planning/i18n.md` — and a node's resolver reads the root framing right after the node's
+`done/RELEASE.md` in the current scope then in the trunk. ⚠ The fallback is what keeps `:[TAG]`
+rare: it is needed only where the trunk's tag is shadowed by the node's own, and a bare citation
+then means the node's. **A document of the trunk is cited from a node by its path from the framing
+folder** — `_planning/i18n.md` — and a node's resolver reads the trunk right after the node's
 own folder, before the workshop and the corpus. ⚠ It did not, at first: a node citing a long-form
-document of the root was a dangling location, while the narratives already resolved by that very
+document of the trunk was a dangling location, while the narratives already resolved by that very
 rule.
 
-**The budget stays the root's.** `nodes.md` joins the chain the budget sums, since it is read at
+**The budget stays the trunk's.** `nodes.md` joins the chain the budget sums, since it is read at
 every start; a node is not in the sum, and its documents are bounded one by one by `[sizes]`. One
 `OK` line says what opening the heaviest node costs, on top of the budget — information, not a
 verdict, since a node is read only when the work calls for it.
@@ -401,8 +402,8 @@ declares can drift, and so can a card's state and the todo's status line; both a
 nobody today. Either could be held by a check reading the repository and the todo, and both are
 cheap — they wait for a real workshop to show which drifts first. And `git cat-file --batch` reads
 its paths from the repository root while `git log` reads them from the current folder: the growth
-check prefixes the path it asks for, because run from a node it would otherwise fetch the root's
-file of the same name — the root's todo in place of the node's — and report it in silence.
+check prefixes the path it asks for, because run from a node it would otherwise fetch the trunk's
+file of the same name — the trunk's todo in place of the node's — and report it in silence.
 
 ## Asking whether a newer version is published — the only check that reads a remote
 

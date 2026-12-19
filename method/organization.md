@@ -37,7 +37,8 @@ being asked.
 | **`_workspace/`** | The folder holding a workshop's framing documents. One per workshop, outside every code repository. |
 | **project** | Its ordinary technical meaning — a `.csproj`, an npm package. Not a workshop. |
 | **instance** | One owner's profile, transverse conventions and notebooks. Private, never part of the method. |
-| **node** | One part of a workshop, with a framing of its own inside the workshop's, which is then the **root**. It changes what a session reads and writes: `tree.md`. |
+| **node** | One part of a workshop, with a framing of its own in `_workspace/nodes/`. It changes what a session reads and writes: `tree.md`. |
+| **trunk** | In a workshop with nodes, `_workspace/` minus its nodes: what every session reads. |
 
 Two sets with independent framing are two workshops. A workshop MAY hold several repositories, as
 long as they serve one framing.
@@ -164,7 +165,7 @@ Each file states its own trigger in its header.
 | `onboarding.md` | There is no instance, or it holds no `profile.md` — fires at most once per machine |
 | `corpus.md` | Adding a file to a corpus read by trigger, splitting or renaming one, or writing in this file, the instance's `profile.md` or its `index.md` |
 | `tracking.md` | Writing in a framing document, closing a session, or resuming one that was cut |
-| `tree.md` | The framing opened holds a `nodes.md`, or its atlas says it is a node of a root — the workshop has nodes |
+| `tree.md` | The framing opened holds a `nodes.md`, or its atlas says it is a node of a workshop — the workshop has nodes |
 | `bootstrap.md` | Setting up a workshop, or diagnosing why an agent read nothing |
 | `memory.md` | Deciding where a fact should be stored |
 | `git.md` | Creating a repository, drawing a versioned / local boundary, preparing a publication |
