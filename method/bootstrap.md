@@ -224,9 +224,9 @@ and that is mechanically detectable.
 The sum of what is read at every session start is measured, and the lint reports it. A rule
 nobody can afford to read is not a rule.
 
-The lever is **not compression**. Squeezing a document loses the reasons, and a rule without
-its reason is the first thing an agent overrides when it seems inconvenient. The lever is
-splitting by **reading temporality**:
+The lever is **not compressing the rules**: a rule stripped of what keeps it from being overridden is
+the first one an agent sets aside. What is read always states rules, not their history — that lives
+in the `git log` and in `done/`. The rest is split by **reading temporality**:
 
 - what is read *always* is a map — structure, vocabulary, index, reading order;
 - everything else is reached by a trigger stated in its own header.

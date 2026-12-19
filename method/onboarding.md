@@ -70,8 +70,8 @@ exactly what the instance is read for:
 
 **Then one last question: where the recovery backup goes.** A root of workshops cannot live in a
 synchronized folder, so nothing else on the machine saves what git does not (`backup/CONTRACT.md`).
-Asked here, it is the first session's only offer; left to § *Step 0*, it would be a second one. If
-the answer is *later*, write nothing for it — § *Step 0* offers again at the next start.
+If the answer is *later*, write nothing for it — every close offers it again (`tracking.md`
+§ *Closing a session*).
 
 ⚠ **Do not collect conventions.** It is tempting — the corpus is empty, the developer is
 available, and asking about their C# habits feels like the same conversation. It is not. A

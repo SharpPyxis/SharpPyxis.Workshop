@@ -451,8 +451,8 @@ In order:
 5. **Commit each repository touched**, then list what is left to push.
 6. **Update the recovery backup** — `py -3 -B <meta>/method/backup/workshop-backup.py update`, over
    the whole root whichever workshop closes, and last, so that it holds this session's commits.
-   `backup/CONTRACT.md` has the rest. An instance that declares no backup is said, not set up here:
-   § *Step 0* of the map offers it at the next start.
+   `backup/CONTRACT.md` has the rest. If the instance declares no backup, say so, offer to set it
+   up, and wait for the answer.
 
 ⚠ **In a workshop with nodes, steps 1 to 3 apply to the root and to every node the session
 opened**, and the root's handoff entry names them — § `memories/handoff.md`. The lint of step 4

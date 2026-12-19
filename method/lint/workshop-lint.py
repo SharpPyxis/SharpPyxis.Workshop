@@ -1617,8 +1617,8 @@ BACKUP_STALE_DAYS = 7
 
 
 def check_backup(cfg, layout, report) -> None:
-    """`backup/CONTRACT.md` § *When it is updated*: the map's sentence is the rule, and this is its
-    mechanism, since a rule read at start-up loses to the concrete case hours later. Every outcome is
+    """`backup/CONTRACT.md` § *When it is updated*: the closing step is the rule, and this is its
+    mechanism. Every outcome is
     a WARN: a missing backup does not make a framing wrong. The file and the two names read in the
     backup folder are fixed by that contract, as the mailbox's name is fixed by the method."""
     if not layout.instance:

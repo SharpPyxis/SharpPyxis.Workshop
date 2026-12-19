@@ -106,10 +106,9 @@ costs seconds, and a close that was skipped is caught by the next one. The folde
 what is deleted from the root is deleted from the backup, or a restoration would bring it back.
 Recovering from a mistaken deletion is the external copy's history, not this one's.
 
-**At the start of every session, its presence is checked** — `organization.md` § *Step 0*: an
-instance that declares no backup is said in a sentence, the backup is **offered**, and the session
-waits for the answer, as for a missing instance. On a new machine the onboarding interview asks the
-question last, so the first session makes one offer, not two.
+**At the same close, its presence is checked** — the same step: an instance that declares no backup
+is said in a sentence, the backup is **offered**, and the close waits for the answer. On a new
+machine the onboarding interview asks the question last.
 
 **Accepted, the setup is three gestures**: write `backup.toml` with the destination the developer
 named, declare it in the instance's index, and run the update once —
@@ -117,9 +116,8 @@ named, declare it in the instance's index, and run the update once —
 not the first backup, and a destination that cannot be written to says so now.
 
 **At the close, the lint checks it**: `backup.toml` declared, its destination reachable, the last
-update less than a week old. A `WARN`, never a `FAIL` — a missing backup does not make a framing wrong. The map's
-sentence is the rule; the check is the mechanism, since a rule read at start-up loses to the
-concrete case hours later.
+update less than a week old. A `WARN`, never a `FAIL` — a missing backup does not make a framing wrong. The
+closing step is the rule; the check is the mechanism.
 
 ## Restoring
 

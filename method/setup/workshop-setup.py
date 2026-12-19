@@ -175,7 +175,7 @@ class Corpus:
         framing_name = template_framing_name(meta / "method", report)
 
         # ⚠ The meta level sits directly inside the root, beside the workshops, never within one
-        # (`organization.md` § *The meta level is a copy*). A root that is itself a workshop means
+        # (`organization.md` § *Layout*). A root that is itself a workshop means
         # we are standing in a working copy of the method, one level too deep.
         if (root / framing_name).is_dir():
             report.refuse(
