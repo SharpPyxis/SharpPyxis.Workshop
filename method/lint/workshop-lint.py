@@ -609,9 +609,9 @@ def check_bootstrap_load(cfg, layout, report) -> None:
     if layout.method:
         transverse_chain.append(layout.method / "organization.md")
     if layout.instance:
-        # The method declares the slot; the instance fills it. Which files the instance reads
-        # unconditionally is the instance's business, so the workshop declares them here.
-        for name in section.get("instance_files", ["index.md"]):
+        # The method fixes both names (`organization.md` § *Step 0*). An `instance_files` key left in
+        # an older `lint.toml` is ignored: it can only repeat them, or get them wrong.
+        for name in INSTANCE_READ_ALWAYS:
             transverse_chain.append(layout.instance / name)
     own_chain = [layout.framing / name for name in section.get("framing_files", list(cfg.get("sizes", {}).keys()))]
     if cfg.get("nodes"):
@@ -1191,6 +1191,11 @@ INDEX_MARKER = "<!-- lint:corpus-index -->"
 # to a reader rather than to a trigger.
 INDEX_EXEMPT = {"index.md", "README.md"}
 
+# The names the method fixes inside the instance (`organization.md` § *Layout*). They are found
+# without the index, so the index does not declare them (`corpus.md` § *A file read at every start*).
+INSTANCE_READ_ALWAYS = ["profile.md", "index.md"]
+INSTANCE_FIXED = {"profile.md", "index.md", "README.md", "messages/", "backup.toml"}
+
 
 def declared_entries(lines) -> list:
     """Names declared by the rows of a markdown table: the first cell, backticked, ending in
@@ -1225,14 +1230,14 @@ def marked_section(lines):
     return section
 
 
-def compare_corpus(folder: Path, declared: list, label: str, report) -> None:
+def compare_corpus(folder: Path, declared: list, label: str, report, exempt=INDEX_EXEMPT) -> None:
     """Both directions at once, over one corpus.
 
     A declared `x/` means the folder is declared whole and its contents are not corpus entries —
     the messaging folder is exactly that. A declared `x/y.md` means the corpus extends into `x/`,
     so that folder is walked too. corpus.md foresees prefixes becoming folders past four or five
     files; this costs nothing today and would cost a re-reading later."""
-    wanted = set(declared) - INDEX_EXEMPT
+    wanted = set(declared) - exempt
     nested = {n.split("/")[0] for n in wanted if "/" in n.rstrip("/")}
 
     present = set()
@@ -1249,7 +1254,7 @@ def compare_corpus(folder: Path, declared: list, label: str, report) -> None:
                 )
         elif child.suffix == ".md":
             present.add(child.name)
-    present -= INDEX_EXEMPT
+    present -= exempt
 
     covered = set(wanted) | {name + "/" for name in nested}
 
@@ -1275,11 +1280,17 @@ def check_index_coverage(cfg, layout, report) -> None:
     — so a key would carry a value that never varies, to be repeated in every workshop and got
     wrong in one of them."""
     if layout.instance:
+        if not (layout.instance / "profile.md").is_file():
+            report("FAIL", "instance: no profile.md — nothing says who is being worked with, or how")
         index = layout.instance / "index.md"
         if not index.is_file():
             report("FAIL", "instance: no index.md — nothing declares what is here, or when it is read")
         else:
-            compare_corpus(layout.instance, declared_entries(read_lines(index)), "instance", report)
+            declared = declared_entries(read_lines(index))
+            for name in sorted(set(declared) & INSTANCE_FIXED):
+                report("WARN", "instance index: « %s » is a name the method fixes — the index declares "
+                               "the owner's files only" % name)
+            compare_corpus(layout.instance, declared, "instance", report, INDEX_EXEMPT | INSTANCE_FIXED)
 
     if layout.method:
         section = marked_section(read_lines(layout.method / "organization.md"))
@@ -1353,7 +1364,7 @@ def declared_config_keys(cfg: dict) -> set:
 def fixable_lint_toml_fields(cfg, layout) -> list:
     """The `report_lint_toml_drift` gap, narrowed to what `--fix` can actually write: a missing
     field whose template value is a literal, not an unresolved `{{PLACEHOLDER}}`. A placeholder
-    carries workshop-specific data — `name`, `repositories`, `instance_files` — that only
+    carries workshop-specific data — `name`, `repositories` — that only
     `workshop-setup.py` has, at the one moment it is free to choose it: creating a wiring is a
     right, changing one is not, and a value this cannot know is not this check's to invent."""
     if not layout.method:

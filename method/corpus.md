@@ -1,7 +1,7 @@
 # Corpus — writing a trigger, and cutting a set of files by it
 
 > **Read when** adding a file to a corpus read by trigger, splitting, merging or renaming one, or
-> writing in the map, the instance's index or its identity file. The instance is the usual case;
+> writing in the map, the instance's `profile.md` or its `index.md`. The instance is the usual case;
 > this method's own files are the other.
 > **Do not read** to *use* such a corpus — its index already says when each file is read; nor to
 > write in a framing document, which is `tracking.md`.
@@ -102,16 +102,15 @@ nineteen, and both would have shipped. Read the **pointers**, not only the names
 
 ## A first index, and what it looks like later
 
-Day one, after `onboarding.md`, an index has one line, and that is a correct index:
+Day one, after `onboarding.md`, the index declares nothing, and that is a correct index:
 
 ```markdown
-## Read always, and first
+# Index of the instance
 
-| File         | Contents                                          |
-| ------------ | ------------------------------------------------- |
-| `profile.md` | Identity, communication rules, working principles |
+The owner's files, and when each is read.
 
-## Technical conventions — read by trigger
+| File | Read only when |
+| --- | --- |
 
 *(nothing yet — a file is written the first time its absence is felt)*
 ```
@@ -121,13 +120,15 @@ as the file itself.
 
 ## A file read at every start
 
-The map, the instance's index and its identity file are read at every session start, in every
+The map, the instance's `profile.md` and its `index.md` are read at every session start, in every
 workshop, and paid for each time. In them:
 
 - a rule MUST be stated, never the history of the decision that made it — that is in the `git log`;
 - a fact MUST NOT be dated, unless the date is part of the rule;
 - a reason MAY stay, in one clause, where the rule would be overridden without it;
-- an index line MUST say when the file is read, never what it holds.
+- an index line MUST say when the file is read, never what it holds;
+- the index MUST NOT declare a name the method fixes — `profile.md`, `index.md`, `messages/`,
+  `backup.toml`, a readme.
 
 The lint reports what they weigh.
 
@@ -139,8 +140,7 @@ it was meant to declare is already invisible.
 
 Which index is its corpus's own, and nothing else decides it:
 
-- the **instance** declares its files in the index that `organization.md` § *Step 0* names. The
-  instance owns that location; the method declares the slot and never hardcodes the path;
+- the **instance** declares its own files in `instance/index.md`;
 - the **method** declares its own in `organization.md` § *Index of the method, by trigger*.
 
 ⚠ **Both directions fail, and both have been observed.** A file no index names is read by nobody —

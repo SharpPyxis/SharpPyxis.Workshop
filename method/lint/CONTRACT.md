@@ -125,7 +125,7 @@ between runs would be a second source of truth for something git already holds e
 
 **Bootstrap load — the sum.** The per-file thresholds are a distribution guard-rail; the number
 that actually constrains a session is the **total** re-read at every start, before a line of
-code is opened: the method's map, the instance index and the identity file it declares, and the
+code is opened: the method's map, the instance's `profile.md` and `index.md`, and the
 workshop's tensed documents. ⚠ A workshop that checks only the per-file sizes is not measuring
 its budget — it is measuring its balance.
 
@@ -253,7 +253,9 @@ Two shapes, because the two indexes genuinely differ:
   passing — silence cannot be told apart from a check that did not run.
 
 Exemptions belong to the implementation, never to the configuration: an index does not declare
-itself, and a readme is addressed to a reader rather than to a trigger. ⚠ Same arbitration as the
+itself, and a readme is addressed to a reader rather than to a trigger. In the instance, the names
+the method fixes — `profile.md`, `messages/`, `backup.toml` — are found without the index: it MUST
+NOT declare them, and one it declares is a `WARN`. A missing `profile.md` or `index.md` is a `FAIL`. ⚠ Same arbitration as the
 `[TAG]` metavariable — an exemption left to each workshop is a false positive every adopter meets
 on their first run. Files that are not documents are out of scope for the same reason a trigger
 index only indexes documents.
@@ -298,7 +300,7 @@ are missing* — the part of the reconciliation that does not need the changelog
 bare, without the template's own commentary — that prose is English, and a workshop's own
 `lint.toml` is free to be written in the owner's language, so copying it in would plant the exact
 drift a duplicated rule becomes. A key whose template value is still an unresolved
-`{{PLACEHOLDER}}` — `name`, `repositories`, `instance_files` — is never written this way: that
+`{{PLACEHOLDER}}` — `name`, `repositories` — is never written this way: that
 value is workshop-specific data, and only `workshop-setup.py`, at the one moment it is free to
 choose it, has a right to it. **Additive only**, in both senses of the word: it appends the field
 to the end of its `[section]`, and it never rewrites a key already present — the same asymmetry

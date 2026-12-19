@@ -42,10 +42,10 @@ way to spend the budget the method exists to protect.
 Copy the repository to a folder of your own — `_workshop/` by habit, though nothing reads the
 name — and open a session on it, naming `method/organization.md` as the entry point. There is no
 workshop and no editor wiring yet; neither is needed, and `onboarding.md` covers that first
-session. Fill the `instance/` the repository ships empty: an `index.md` declaring an identity
-file and the trigger of every other file it carries. Then run `setup/workshop-setup.py` once per
+session. Fill the `instance/` the repository ships empty: a `profile.md`, and an `index.md`
+declaring the trigger of every other file of yours. Then run `setup/workshop-setup.py` once per
 workshop; it resolves the corpus around it and refuses to write if it cannot. The instance is
-yours and stays yours: the method never reads its contents, only the index it declares.
+yours and stays yours: the method fixes the names of `profile.md` and `index.md`, never what they say.
 
 The **first** workshop on a machine goes through the installer like the others: with none to learn
 from, it reads the root and the framing folder's name off the meta level, and carries its own

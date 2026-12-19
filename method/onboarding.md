@@ -1,6 +1,6 @@
 # Onboarding — when there is no instance yet
 
-> **Read when** `instance/` is missing, or holds no `index.md`. That is the whole trigger, and
+> **Read when** `instance/` is missing, or holds no `profile.md`. That is the whole trigger, and
 > it fires at most once on a machine.
 > **Do not read** otherwise. An instance that answers is an instance that exists, and re-reading
 > this file against a working corpus can only produce a second one.
@@ -28,10 +28,7 @@ the **ordinary** one; on day zero there is no workshop to name.
 
 The first workshop is created by the installer like every other one — it resolves the root and the
 framing folder's name from the meta level when there is no workshop to learn from
-(`setup/CONTRACT.md` § *The first workshop on a machine*). ⚠ It declares only `index.md` as read
-unconditionally, because the identity file's name belongs to the index; adding that second name to
-the new workshop's configuration is the one manual step left, and the installer's report asks for
-it by name.
+(`setup/CONTRACT.md` § *The first workshop on a machine*).
 
 ## The rule that bounds everything below
 
@@ -57,8 +54,8 @@ removed from per-tool trigger files.
 
 ## What the interview is for, and where it stops
 
-It produces **two files**, an identity file and the `index.md` that declares it — and a third if
-the last question gets an answer.
+It produces **two files**, `profile.md` and `index.md` — and a third if the last question gets an
+answer.
 
 The questions are already written, and not by this file — `organization.md` § *Step 0* states
 exactly what the instance is read for:
@@ -82,33 +79,22 @@ absence is felt.
 
 ## What must come out of it
 
-**An identity file.** Whatever it is called — `profile.md` is a common choice and nothing more
-than that. It carries the answers, in the developer's own terms, and it opens with a line saying
-it was drafted in an onboarding interview and is expected to be corrected. It will be: the first
-version of an identity file is always slightly wrong, and it is much easier to fix a text than to
-produce one.
+**`profile.md`.** It carries the answers, in the developer's own terms, and opens with a line saying
+it was drafted in an onboarding interview and is expected to be corrected. The first version is
+always slightly wrong, and a text is easier to fix than to produce.
 
-**An `index.md`.** It declares what exists in the folder and, for each file, **when it is read**.
-On day one it has two lines — the identity file, read always and first, and `messages/`, the
-mailbox the method ships and names, which the lint wants declared like everything else in the
-folder. That is not a poor index, it is a correct one, and `corpus.md` shows exactly what it looks
-like.
+**`index.md`**, with its header and an empty table: on day one the owner has no file of their own to
+declare. `corpus.md` § *A first index* shows it.
 
-**`backup.toml`, if the last question was answered** — the destination, declared in the index on a
-line of its own saying the script and the lint read it, never the agent; then the update run once. `backup/CONTRACT.md` § *When it is updated* has the
-three gestures. It is not an exception to the rule below: its name is fixed by that contract, because
-a script has to find it without reading the index.
+**`backup.toml`, if the last question was answered** — then the update run once.
+`backup/CONTRACT.md` § *When it is updated* has the gestures.
 
-Both files are read at every start: writing them is a trigger of `corpus.md`, which says what they
-may hold and how an index line is written.
+Both `profile.md` and `index.md` are read at every start: writing them is a trigger of `corpus.md`,
+which says what they may hold.
 
-⚠ **The identity file's name is declared by the index, never assumed by the method.** Anything
-here that hard-coded a filename would be wrong on the first machine that chose another. The
-method declares the slot and its timing; the instance declares what fills it.
-
-⚠ **Show the drafts before writing them.** The identity file and the index decide the first
-sentence of every future session, and they are being written by the party who has known the
-developer for ten minutes. Read them out, take the corrections, then write.
+⚠ **Show the drafts before writing them.** `profile.md` and the index decide the first sentence of
+every future session, and they are written by the party who has known the developer for ten
+minutes. Read them out, take the corrections, then write.
 
 ## After that
 

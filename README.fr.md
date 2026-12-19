@@ -377,13 +377,13 @@ constate qu'il tourne depuis une copie de travail de la méthode et non depuis u
 
 ### La moitié que vous écrivez
 
-`instance/` est livré **vide**, et c'est le seul dossier que vous êtes censé remplir : votre profil
-et la façon dont vous voulez qu'un agent s'adresse à vous, vos conventions techniques transverses,
-vos carnets. La méthode n'en lit jamais le contenu — seulement l'`index.md` que vous y placez, qui
-déclare ce qui existe et **quand** chaque fichier se lit. Tout le reste de votre copie est reçu :
+`instance/` est livré **vide**, et c'est le seul dossier que vous êtes censé remplir : `profile.md`,
+qui vous êtes et la façon dont vous voulez qu'un agent s'adresse à vous ; `index.md`, qui déclare vos
+autres fichiers et **quand** chacun se lit ; puis vos conventions techniques transverses et vos
+carnets. La méthode fixe ces noms, jamais ce qu'ils disent. Tout le reste de votre copie est reçu :
 vous lisez `method/`, vous ne le modifiez pas.
 
-L'instance n'arrive pas d'un coup. L'étape 3 ci-dessus écrit le fichier d'identité et l'index ; le
+L'instance n'arrive pas d'un coup. L'étape 3 ci-dessus écrit `profile.md` et l'index ; le
 reste du corpus suit un fichier à la fois, chacun écrit la première fois que son absence se fait
 réellement sentir.
 

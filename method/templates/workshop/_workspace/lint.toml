@@ -60,9 +60,7 @@ handoff_session_heading = "## Session "
 framing_files = ["atlas.md", "todo.md", "memories/handoff.md"]
 budget = 75000
 chars_per_token = 3.5
-# The method declares where the instance index lives; the instance declares which of its files
-# are read unconditionally. The workshop repeats it so the lint does not guess.
-instance_files = {{INSTANCE_FILES}}
+# The instance's share — profile.md and index.md — is fixed by the method, and not declared here.
 
 [todo]
 files = ["todo.md"]

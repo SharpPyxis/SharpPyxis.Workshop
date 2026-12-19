@@ -225,35 +225,6 @@ def template_framing_name(method: Path, report: Report) -> str:
     return found[0]
 
 
-def instance_files(corpus: Corpus, report: Report) -> list:
-    """Which instance files are read unconditionally is the instance's business, and the workshop
-    repeats it so the lint does not guess. Read it from the workshop we are standing in rather
-    than inventing a default: that is the convention already in force in this corpus."""
-    if corpus.reference is not None:
-        config = corpus.reference / "lint.toml"
-        if config.is_file():
-            try:
-                declared = tomllib.loads(config.read_text(encoding="utf-8")).get("bootstrap", {}).get("instance_files")
-            except tomllib.TOMLDecodeError:
-                declared = None
-            if declared:
-                return list(declared)
-        report.warn("no instance_files declared in the current workshop — falling back to index.md alone")
-        return ["index.md"]
-
-    # ⚠ Day zero. `index.md` is the one name the method guarantees; the identity file beside it is
-    # named by the index, and reading a name out of someone's prose is the guess this installer
-    # exists not to make.
-    #
-    # ⚠ This is not the call `[sizes]` makes, and treating them alike is what once shipped that
-    # section empty. The test is whether the missing value is knowable elsewhere: an identity
-    # file's name lives in one place and only its author can say it, so asking is the only honest
-    # move. A threshold on what a reader re-reads at every start holds whatever the project, so it
-    # ships with a value.
-    report.note("instance_files = [\"index.md\"] — add the identity file your index declares; only the index knows its name")
-    return ["index.md"]
-
-
 # ============================================================================================
 # The editor wiring — learned from the corpus, never invented
 # ============================================================================================
@@ -711,7 +682,6 @@ def main() -> int:
         "DATE": date.today().isoformat(),
         "METHOD_VERSION": version,
         "REPOSITORIES": toml_array([corpus.framing_name] + [r.name for r in repos]),
-        "INSTANCE_FILES": toml_array(instance_files(corpus, report)),
     }
 
     print("workshop  %s" % workshop)

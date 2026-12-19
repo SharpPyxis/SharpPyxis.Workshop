@@ -368,13 +368,13 @@ working copy of the method rather than a received one.
 
 ### The half you write
 
-`instance/` ships **empty**, and it is the one folder you are expected to fill: your profile
-and how you want an agent to address you, your transverse technical conventions, your
-notebooks. The method never reads its contents — only the `index.md` you put there, which
-declares what exists and **when** each file is read. Everything else in your copy is received:
-you read `method/`, you do not edit it.
+`instance/` ships **empty**, and it is the one folder you are expected to fill: `profile.md`, who
+you are and how you want an agent to address you; `index.md`, which declares your other files and
+**when** each is read; then your transverse technical conventions and your notebooks. The method
+fixes those names, never what they say. Everything else in your copy is received: you read
+`method/`, you do not edit it.
 
-It does not arrive all at once. Step 3 above writes the identity file and the index; the rest of
+It does not arrive all at once. Step 3 above writes `profile.md` and the index; the rest of
 the corpus follows one file at a time, each written the first time its absence is actually felt.
 
 The rule that decides every borderline case:

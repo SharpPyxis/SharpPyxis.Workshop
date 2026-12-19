@@ -43,8 +43,8 @@ destination = "D:/Sync/workshop-backup"
 exclude = ["Tools/cache"]
 ```
 
-The file is declared in the instance's index like any other — the method fixes its name, as it fixes
-the name of the mailbox folder, because a tool has to find it without reading prose.
+The method fixes its name, as it fixes the mailbox's, because a tool has to find it without reading
+prose; the instance's index does not declare it.
 
 ⚠ **The folder is sensitive.** It holds what git ignores, and git ignores keys and environment files
 before anything else. It is never shared and never published; the developer who keeps it in a
@@ -110,8 +110,8 @@ Recovering from a mistaken deletion is the external copy's history, not this one
 is said in a sentence, the backup is **offered**, and the close waits for the answer. On a new
 machine the onboarding interview asks the question last.
 
-**Accepted, the setup is three gestures**: write `backup.toml` with the destination the developer
-named, declare it in the instance's index, and run the update once —
+**Accepted, the setup is two gestures**: write `backup.toml` with the destination the developer
+named — its name is fixed, so the index does not declare it — and run the update once —
 `py -3 -B <meta>/method/backup/workshop-backup.py update` — so that the first close is
 not the first backup, and a destination that cannot be written to says so now.
 

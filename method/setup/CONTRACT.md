@@ -116,18 +116,10 @@ matters:
 - **an origin that was given and does not resolve is a mistake to report**, never a reason to
   fall back. A mistyped path silently treated as day zero is the same failure in a new place.
 
-⚠ What day zero cannot learn, it must **under-declare rather than invent**. Which instance files
-are read unconditionally is one: `index.md` is the only name the method guarantees, and the
-identity file beside it is named by the index — reading a name out of someone's prose is exactly
-the guess this contract exists to forbid. Declare the index alone and **say so in the report**, so
-the developer adds the other name while the corpus is in front of them.
-
-⚠ The test that decides it is whether the missing value is **knowable elsewhere**. An identity
-file's name lives in one place — the index — and only its author can say it, so under-declaring
-and asking is the only honest move. That is not the case for a threshold bounding what a reader can
-re-read at every start: it holds whatever the project, so it ships with a value rather than a
-blank. The two were once treated as the same call, and shipping `[sizes]` empty was the mistake
-that came of it.
+⚠ What day zero cannot learn, it MUST **under-declare rather than invent**, and say so in the
+report. The test is whether the missing value is **knowable elsewhere**: a value only its author can
+give is asked for; a threshold bounding what a reader re-reads at every start holds whatever the
+project, so it ships with a value rather than a blank.
 
 ## What must be learned, never invented
 

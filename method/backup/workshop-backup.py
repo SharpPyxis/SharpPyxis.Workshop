@@ -131,8 +131,8 @@ def read_config(meta: Path, root: Path, report: Report) -> dict:
     if not path.is_file():
         report.refuse(
             "no instance/%s — this machine declares no recovery backup.\n"
-            "        Write one line, destination = \"<a folder of yours>\", and declare the file in the\n"
-            "        instance's index. See method/backup/CONTRACT.md." % CONFIG_NAME
+            "        Write one line, destination = \"<a folder of yours>\". See method/backup/CONTRACT.md."
+            % CONFIG_NAME
         )
     try:
         config = tomllib.loads(path.read_text(encoding="utf-8"))

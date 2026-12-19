@@ -7,15 +7,16 @@ session start, so it stays short. MUST, MUST NOT, SHOULD and MAY are used as in 
 
 ## Step 0 — read the instance, before producing anything
 
-> Read `instance/index.md` and the identity file it declares **before writing a single line of
-> prose**, acknowledgement included.
+> Read `instance/profile.md` and `instance/index.md` **before writing a single line of prose**,
+> acknowledgement included.
 
-The instance declares who is being worked with and how to address them — the language to answer
+`profile.md` declares who is being worked with and how to address them — the language to answer
 in, the register, whether the person works alone or in a team. That decides the first sentence, so
-it cannot be read after it. The method declares the slot, never its content.
+it cannot be read after it. `index.md` declares the owner's other files and when each is read. The
+method fixes these names, never their content.
 
-If there is no instance, or it holds no index, read `onboarding.md`. It offers; it MUST NOT take over
-the session.
+If there is no instance, or it holds no `profile.md`, read `onboarding.md`. It offers; it MUST NOT
+take over the session.
 
 ⚠ This section and the next are the only ones read without a trigger.
 
@@ -51,7 +52,9 @@ long as they serve one framing.
 
 root       = meta , { workshop } ;                  (* not a repository; nothing read from it *)
 meta       = ? any name ? , "/" ,                   (* one per machine; private in full *)
-             "method/" , "instance/" , [ "sample/" ] ;
+             "method/" , instance , [ "sample/" ] ;
+instance   = "instance/" , "profile.md" , "index.md" , "messages/" , [ "backup.toml" ] ,
+             { ? owner's file ? } ;                 (* index.md declares the owner's files only *)
 workshop   = ? workshop name ? , "/" ,              (* owns exactly one framing *)
              { repository } , framing ;
 repository = ? repository name ? , "/" ;            (* code; its layout is its stack's *)
@@ -112,7 +115,7 @@ Each has one tense, and an item lives in exactly one of them.
 Before substantial work:
 
 1. this file, as far as § *Precedence*;
-2. `instance/index.md` and the identity file it declares — before any prose;
+2. `instance/profile.md` and `instance/index.md` — before any prose;
 3. the rest of this file;
 4. identify the workshop the request names, and the node if it names one;
 5. **check that its folders are among those given to the agent** (§ *Robustness and fallback*). If
@@ -158,8 +161,8 @@ Each file states its own trigger in its header.
 | File | Read when |
 | --- | --- |
 | `organization.md` | Always — this file |
-| `onboarding.md` | There is no instance, or it holds no index — fires at most once per machine |
-| `corpus.md` | Adding a file to a corpus read by trigger, splitting or renaming one, or writing in this file, the instance's index or its identity file |
+| `onboarding.md` | There is no instance, or it holds no `profile.md` — fires at most once per machine |
+| `corpus.md` | Adding a file to a corpus read by trigger, splitting or renaming one, or writing in this file, the instance's `profile.md` or its `index.md` |
 | `tracking.md` | Writing in a framing document, closing a session, or resuming one that was cut |
 | `tree.md` | The framing opened holds a `nodes.md`, or its atlas says it is a node of a root — the workshop has nodes |
 | `bootstrap.md` | Setting up a workshop, or diagnosing why an agent read nothing |
@@ -170,8 +173,8 @@ Each file states its own trigger in its header.
 | `backup/` | Setting up the recovery backup, changing what it holds, or restoring a root from it |
 | `templates/` | Changing what a new workshop is created with |
 
-The instance declares its own files and their triggers in `instance/index.md`. The method never reads
-their contents.
+The instance declares its own files and their triggers in `instance/index.md` — never a name the
+method fixes. The method never reads their contents.
 
 ⚠ A file that is in neither index is read by nobody.
 

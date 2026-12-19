@@ -9,8 +9,8 @@ method reads it from step 0 of every session.
 
 ## You do not have to write the first one alone
 
-Nothing works before this folder has an `index.md` and the identity file it declares — so the
-first session that finds them missing **offers to build them with you**: a handful of questions
+Nothing works before this folder has a `profile.md` and an `index.md` — so the first session that
+finds them missing **offers to build them with you**: a handful of questions
 about your language, your register and how you work, and it writes both. Say yes, or say later
 and it carries on without them, telling you so rather than guessing.
 
@@ -20,11 +20,12 @@ It offers and waits. A session you opened to do something else is not taken over
 
 | | |
 | --- | --- |
-| `index.md` | **The only file the method reads in this folder.** It declares what exists here and, for each file, *when* it is read. |
-| An identity file | Who you are and how you want to be addressed — the language to answer in, the register, whether you work alone. `organization.md` § *Step 0* has it read before an agent writes a single line of prose, acknowledgement included. `index.md` names it; the method does not. |
-| Your technical conventions | One file per **situation of work**, not per shelf: writing C#, designing a schema, writing an interface. Each declares its own trigger. |
+| `profile.md` | **Named by the method.** Who you are and how you want to be addressed — the language to answer in, the register, whether you work alone. Read before an agent writes a single line of prose, acknowledgement included. |
+| `index.md` | **Named by the method.** Your own files and, for each, *when* it is read. It never declares a name the method fixes. |
+| `messages/` | **Named by the method.** What a session found for a workshop it was not in, waiting for a session of that workshop to read it and delete it. It ships holding nothing; its own readme says how it works. |
+| `backup.toml` | **Named by the method**, once you set up the recovery backup: where it is kept. |
+| Your technical conventions | One file per **situation of work**, not per shelf: writing C#, designing a schema, writing an interface. Each declares its own trigger, and `index.md` names it. |
 | Your notebooks | Backlogs, dated observations, anything transverse to every workshop and belonging to none. |
-| `messages/` | **Named by the method**, and the only other one. What a session found for a workshop it was not in, waiting for a session of that workshop to read it and delete it. It ships holding nothing; its own readme says how it works. |
 
 ## Writing the index
 
