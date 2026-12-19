@@ -107,7 +107,7 @@ Day one, after `onboarding.md`, the index declares nothing, and that is a correc
 ```markdown
 # Index of the instance
 
-The owner's files, and when each is read.
+The owner's files, and when each is read. To add a file, or a line here: `method/corpus.md`.
 
 | File | Read only when |
 | --- | --- |

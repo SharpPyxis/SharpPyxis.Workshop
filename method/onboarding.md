@@ -83,8 +83,9 @@ absence is felt.
 it was drafted in an onboarding interview and is expected to be corrected. The first version is
 always slightly wrong, and a text is easier to fix than to produce.
 
-**`index.md`**, with its header and an empty table: on day one the owner has no file of their own to
-declare. `corpus.md` § *A first index* shows it.
+**`index.md`**, with an empty table, and a header that points to `corpus.md` for adding a file or a
+line: on day one the owner has no file of their own to declare. `corpus.md` § *A first index* shows
+it.
 
 **`backup.toml`, if the last question was answered** — then the update run once.
 `backup/CONTRACT.md` § *When it is updated* has the gestures.
