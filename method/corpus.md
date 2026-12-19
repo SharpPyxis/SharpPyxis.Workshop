@@ -10,13 +10,12 @@
 
 ## A trigger is a situation, not a subject
 
-A subject is a shelf: *SQL*, *C#*, *the frontend*. A situation is a moment in a task: *writing
-a migration*, *designing a schema*, *laying out a screen*. Shelves feel tidier and are the
-reason a corpus stops working, because the question an index has to answer is never "what is
-this about" — it is **"do I need this, now, for what I am about to do?"**
+A subject is a shelf: *SQL*, *C#*, *the frontend*. A situation is a moment in a task: *writing a
+migration*, *designing a schema*, *laying out a screen*. The question an index answers is **"do I
+need this, now, for what I am about to do?"**
 
-The test is mechanical: **the trigger must be decidable before the file is opened.** If you have
-to read the file to know whether it applied, it has no trigger, only a title.
+A trigger MUST be decidable before the file is opened. A trigger that needs the file read to know
+whether it applied is a title.
 
 ```text
 ✗  sql-conventions.md      Database conventions
@@ -24,14 +23,13 @@ to read the file to know whether it applied, it has no trigger, only a title.
 ✓  data.postgresql.md      Writing PostgreSQL — DDL, a migration, a query
 ```
 
-The first line cannot be acted on. Someone about to write a `select` does not know whether
-"database conventions" is meant for them, so they either read 30 kB they did not need or skip
-something they did.
+Someone about to write a `select` cannot tell whether the first line is meant for them: they read it
+for nothing, or skip what they needed.
 
 ## Say what it excludes
 
-The negative half is what actually saves the budget, because it is what stops the hedging. A
-trigger with no *do not read* is read defensively, which is the same as being read always.
+A trigger SHOULD carry a *do not read*: without it, a file is read defensively, which is the same as
+read always.
 
 ```text
 Read when: writing or changing a web interface — components, layout, styles.
@@ -41,41 +39,26 @@ nothing there and costs context.
 
 ## One file, one trigger
 
-**Two subjects always read together are one file. One subject read in two distinct situations
-is two files.** That rule is what keeps an index a list of situations rather than a list of
-shelves, and it is the only one that reliably tells you where to cut.
+**Two subjects always read together are one file. One subject read in two distinct situations is two
+files.** *Designing a schema* and *writing the DDL for a given engine* are two moments — two files;
+*responsive layout* and *container fluidity* are never needed apart — one file.
 
-Applied to a real split: *designing a schema* and *writing the DDL for a given engine* are two
-moments — the first is engine-independent and happens once, the second happens every time and
-differs per engine. Two files. Whereas *responsive layout* and *container fluidity* are never
-needed apart: one file.
-
-⚠ **Do not file by conceptual generality.** A rule may be perfectly portable — independent of
-the language, the engine, the framework — and still not deserve a file, because nobody ever sits
-down to "write something portable". A file no situation opens is a dead file, however true its
-contents. A portable rule earns a file only when its own, **wider** trigger can be named out
-loud: *"writing application code, in any language"* is such a trigger; *"patterns"* is not.
+⚠ **Do not file by conceptual generality.** A portable rule — independent of the language, the
+engine, the framework — earns a file only when its own, **wider** trigger can be named: *"writing
+application code, in any language"* is one; *"patterns"* is not. A file no situation opens is dead,
+however true its contents.
 
 ## ⚠ A section's trigger can be wider than its file's
 
-This is the failure that no index catches and no proofreading finds, because the file looks
-perfectly coherent from the inside.
-
-Measured on the corpus this method came from. A file triggered by *writing C#* held:
-
-- a section on **monetary rounding** — which binds the SQL that computes the same totals;
-- a section on **wording shown to end users** — which binds every interface, in any language.
-
-Both were correct, indexed, and reachable. Both were unreachable from the sessions that needed
-them most, because they sat behind a trigger that was not theirs. **When adding a section, read
-its own trigger, not its file's.** If they differ, the section is in the wrong file — or is a
-file.
+No index catches it, and the file looks coherent from the inside. A section on **monetary rounding**
+in a file triggered by *writing C#* binds the SQL that computes the same totals, and is unreachable
+from it. **When adding a section, read its own trigger, not its file's.** If they differ, the section
+is in the wrong file, or is a file.
 
 ## The name says *what*, the index says *when*
 
-Flat, prefixed names; folders only once a prefix passes four or five files. Nobody navigates the
-tree — the index is what is read — so the sort order on disk serves the human eye alone, and the
-1:1 correspondence between index and files is what stops a file becoming invisible again.
+Flat, prefixed names; folders only once a prefix passes four or five files. The index is what is
+read, not the tree; the 1:1 correspondence between index and files is what keeps a file visible.
 
 ```text
 data.modeling.md   data.postgresql.md   data.sqlserver.md
@@ -83,22 +66,28 @@ code.patterns.md   code.csharp.md       code.persistence.md
 ui.responsive.md   ui.wording.md
 ```
 
-⚠ These are an illustration of the shape, not a corpus to reproduce. The method declares the
-slot; what fills it, and what it is called, is the instance's.
+These illustrate the shape: what fills the slot, and what it is called, is the instance's.
 
-## ⚠ Splitting a corpus rewrites every citation
+## The index is the last gesture, and it is not optional
 
-`organization.md` § *Cite by identity* protects against a corpus that **moves**. It does not
-protect against one that is **cut**: in a flat corpus the file name *is* the identity, so every
-cross-reference in every file breaks at once — and so does anything outside the corpus that
-named a file, which is the part nobody remembers. Count that cost before starting, and check
-what cites the corpus from outside before renaming anything inside it.
+A new file, a split or a rename is **not finished until the index of its own corpus says so**, in the
+same session: an index updated later is updated never.
 
-⚠ **Including the citations that name no file at all.** A cut turns *intra*-file references into
-cross-file ones, and no search for names can find them, because they carry none: *"see
-§ Nullability"*, written inside an example that leaves for another file; *"skip § Book theme"*, in a
-header whose section becomes a file of its own. Both measured on a real cut, of twelve files into
-nineteen, and both would have shipped. Read the **pointers**, not only the names.
+- the **instance** declares its own files in `instance/index.md`;
+- the **method** declares its own in `organization.md` § *Index of the method, by trigger*.
+
+⚠ **Both directions fail.** A file no index names is read by nobody; an index line no file answers
+declares what does not exist.
+
+## Every file restates its own trigger
+
+The index says when each file is read, and each file says it again in its header.
+
+- **The header is the authority; the index line is a copy**, held in step by the lint.
+- **A file opened for the wrong reason says so on its first lines**, and its *do not read* says what
+  not to apply.
+- ⚠ **The header saves no context**: an opened file is paid in full. It earns its place by what it
+  prevents; the index, read in place of the files, is what saves the budget.
 
 ## A first index, and what it looks like later
 
@@ -115,8 +104,8 @@ The owner's files, and when each is read. To add a file, or a line here: `method
 *(nothing yet — a file is written the first time its absence is felt)*
 ```
 
-Later it is the same table, longer. Every addition declares its trigger **in the same gesture**
-as the file itself.
+Later it is the same table, longer. Every addition declares its trigger **in the same gesture** as the
+file itself.
 
 ## A file read at every start
 
@@ -132,38 +121,14 @@ workshop, and paid for each time. In them:
 
 The lint reports what they weigh.
 
-## The index is the last gesture, and it is not optional
+## ⚠ Splitting a corpus rewrites every citation
 
-A new file, a split or a rename is **not finished until the index of its own corpus says so**, in
-the same session. Not the next one: an index updated later is an index updated never, and the file
-it was meant to declare is already invisible.
+`organization.md` § *Cite by identity* protects against a corpus that **moves**, not one that is
+**cut**: in a flat corpus the file name *is* the identity, so every cross-reference breaks at once —
+and so does anything outside the corpus that named a file. Count that cost before starting, and check
+what cites the corpus from outside before renaming anything inside it.
 
-Which index is its corpus's own, and nothing else decides it:
-
-- the **instance** declares its own files in `instance/index.md`;
-- the **method** declares its own in `organization.md` § *Index of the method, by trigger*.
-
-⚠ **Both directions fail, and both have been observed.** A file no index names is read by nobody —
-two genuinely useful files lived outside every index for months, one of them a todo. An index line
-no file answers is the same failure mirrored, and harder to see from the other side: a folder was
-declared in the method's index and did not exist.
-
-## Every file restates its own trigger
-
-The index says when each file is read, and each file says it again in its own header. The two are
-held in step by the check above, and four things pay for the repetition:
-
-- **the header is the authority; the index line is a copy.** A copy drifts, and this one drifts in
-  silence — nothing about an index line shows that the file it points at has since changed what it
-  is for;
-- **the check reads both**, which is what makes the copy safe instead of a second source of truth;
-- **a file opened for the wrong reason says so on its first lines.** An agent that arrived by a bad
-  inference meets the trigger it does not satisfy, and the *do not read* half tells it what not to
-  apply — reached at the only moment it can still prevent something;
-- **whoever opens the file to change it reads who it is meant to serve** before changing it. That
-  one assumes no agent, no index and no check, which is why it is the reason to keep if the others
-  ever stop holding.
-
-⚠ **The header saves no context.** Reading a file is atomic: its content is paid for the moment the
-file is opened, header included. What saves the budget is the index, read in place of the files —
-so a header earns its place by what it prevents, never by what it spares.
+⚠ **Including the citations that name no file.** A cut turns references inside a file into references
+across files, and a search for names cannot find them: *"see § Nullability"*, in an example that
+leaves for another file; *"skip § Book theme"*, in a header whose section becomes a file. Read the
+**pointers**, not only the names.
