@@ -1,8 +1,10 @@
 # Corpus — writing a trigger, and cutting a set of files by it
 
-> **Read when** adding a file to a corpus read by trigger, or splitting, merging or renaming
-> one. The instance is the usual case; this method's own files are the other.
-> **Do not read** to *use* such a corpus — its index already says when each file is read.
+> **Read when** adding a file to a corpus read by trigger, splitting, merging or renaming one, or
+> writing in the map, the instance's index or its identity file. The instance is the usual case;
+> this method's own files are the other.
+> **Do not read** to *use* such a corpus — its index already says when each file is read; nor to
+> write in a framing document, which is `tracking.md`.
 
 ---
 
@@ -116,6 +118,18 @@ Day one, after `onboarding.md`, an index has one line, and that is a correct ind
 
 Later it is the same table, longer. Every addition declares its trigger **in the same gesture**
 as the file itself.
+
+## A file read at every start
+
+The map, the instance's index and its identity file are read at every session start, in every
+workshop, and paid for each time. In them:
+
+- a rule MUST be stated, never the history of the decision that made it — that is in the `git log`;
+- a fact MUST NOT be dated, unless the date is part of the rule;
+- a reason MAY stay, in one clause, where the rule would be overridden without it;
+- an index line MUST say when the file is read, never what it holds.
+
+The lint reports what they weigh.
 
 ## The index is the last gesture, and it is not optional
 

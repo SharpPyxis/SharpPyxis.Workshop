@@ -26,44 +26,22 @@ It offers and waits. A session you opened to do something else is not taken over
 | Your notebooks | Backlogs, dated observations, anything transverse to every workshop and belonging to none. |
 | `messages/` | **Named by the method**, and the only other one. What a session found for a workshop it was not in, waiting for a session of that workshop to read it and delete it. It ships holding nothing; its own readme says how it works. |
 
-## Writing a line of the index
+## Writing the index
 
-The index answers one question, and it is never *"what is this file about?"* — it is **"do I
-need this, now, for what I am about to do?"** So a line describes a **situation**, not a subject,
-and it has to be decidable **before** the file is opened.
+The index answers one question: **"do I need this, now, for what I am about to do?"** A line names a
+situation of work, decidable before the file is opened — never a shelf, never a summary of the file.
 
 | | |
 | --- | --- |
 | ✗ | `sql-conventions.md` — *Database conventions* |
 | ✓ | `data.modeling.md` — *Designing or changing a schema, whatever the engine* |
-| ✓ | `data.postgresql.md` — *Writing PostgreSQL: DDL, a migration, a query* |
 
-The first is a shelf. Someone about to write a `select` cannot tell whether it is meant for
-them, so they either read all of it for nothing or skip something they needed.
+⚠ **A file that `index.md` does not name is read by nobody.** Adding a file and declaring it are one
+gesture.
 
-Two habits make the difference, and both are cheap:
-
-- **say what it excludes.** The negative half is what saves the reading, because it is what
-  stops an agent reading defensively — *"do not read for a pure documentation, C# or frontend
-  session: it adds nothing there and costs context"*;
-- **one file, one trigger.** Two subjects always read together are one file; one subject read in
-  two distinct situations is two files. It is the only rule that reliably tells you where to
-  cut, and it is what keeps this index a list of situations rather than a list of shelves.
-
-⚠ The examples above illustrate the *shape*. What your corpus holds, and what its files are
-called, is yours — the method declares the slot and never its content. The full reasoning, with
-the failure modes worth knowing before you cut, is in the method's `corpus.md`.
-
-## The two rules that keep it usable
-
-- ⚠ **A file that `index.md` does not name is read by nobody.** Not "harder to find" —
-  unreachable. Adding a file and declaring it are one gesture, or the file does not exist.
-  Observed on the corpus this method came from: two genuinely useful files lived outside every
-  index, invisible for months.
-- ⚠ **One file, one trigger.** Two subjects always read together are one file; one subject read
-  in two distinct situations is two files. That is what keeps the index a list of *situations*
-  rather than a list of shelves — and what keeps a session from paying for conventions it will
-  not use.
+The rest — what a line excludes, where to cut, what a file read at every start may hold — is the
+method's `corpus.md`, which an agent reads whenever it writes here. The examples show the shape; what
+your corpus holds, and what its files are called, is yours.
 
 ## Nothing here travels back
 

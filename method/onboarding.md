@@ -99,10 +99,8 @@ line of its own saying the script and the lint read it, never the agent; then th
 three gestures. It is not an exception to the rule below: its name is fixed by that contract, because
 a script has to find it without reading the index.
 
-⚠ The interesting question arrives with the **second** file, not the first: a line that says
-*when* to read something has to be decidable before the file is opened, and getting that wrong
-is how a corpus quietly becomes unusable. `corpus.md` is where that is written, and it is read
-then rather than now — there is nothing to decide about a one-line index.
+Both files are read at every start: writing them is a trigger of `corpus.md`, which says what they
+may hold and how an index line is written.
 
 ⚠ **The identity file's name is declared by the index, never assumed by the method.** Anything
 here that hard-coded a filename would be wrong on the first machine that chose another. The

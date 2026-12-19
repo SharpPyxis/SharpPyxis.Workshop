@@ -159,7 +159,7 @@ Each file states its own trigger in its header.
 | --- | --- |
 | `organization.md` | Always — this file |
 | `onboarding.md` | There is no instance, or it holds no index — fires at most once per machine |
-| `corpus.md` | Adding a file to a corpus read by trigger, or splitting or renaming one |
+| `corpus.md` | Adding a file to a corpus read by trigger, splitting or renaming one, or writing in this file, the instance's index or its identity file |
 | `tracking.md` | Writing in a framing document, closing a session, or resuming one that was cut |
 | `tree.md` | The framing opened holds a `nodes.md`, or its atlas says it is a node of a root — the workshop has nodes |
 | `bootstrap.md` | Setting up a workshop, or diagnosing why an agent read nothing |
