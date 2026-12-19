@@ -260,6 +260,26 @@ def check_handoff(cfg, layout, report) -> None:
         report("FAIL", "%s: %d sessions — prune to the archive (max %d)" % (relative, sessions, maximum))
 
 
+DRAFTS = ["memories/atlas.draft.md", "memories/todo.draft.md"]
+
+
+def check_drafts(cfg, layout, report) -> None:
+    """`tracking.md` § *Drafts*: during a session the atlas and the todo are written through their
+    drafts, folded in at the close after a full reading. A draft left is a reconciliation not yet
+    done — the ordinary state in mid-session, step 1 missed at the close, a cut session at
+    start-up. WARN, never FAIL: a commit in mid-session carries drafts."""
+    waiting = []
+    for name in DRAFTS:
+        path = layout.framing / name
+        if path.is_file() and read_text(path).strip():
+            waiting.append((name, len(read_text(path))))
+    if not waiting:
+        report("OK", "drafts: none waiting")
+    for name, size in waiting:
+        report("WARN", "%s: %d characters waiting — fold in at the close, after a full reading "
+                       "(tracking.md § Closing a session)" % (name, size))
+
+
 def check_todo_closed(cfg, layout, report) -> None:
     """A closed piece of work leaves the todo. One left in place is one nobody moved."""
     for name in todo_names(cfg):
@@ -365,8 +385,8 @@ def check_growth(cfg, layout, report) -> None:
     """A framing document that has only ever grown has never been pruned.
 
     ⚠ What this stands in for, and what it must not claim. `tracking.md` § *Closing a session*
-    step 3 asks the session to name what it renders false before writing — a rule, fired when
-    attention is lowest, which loses against the concrete case like every rule read early. The
+    step 1 has the session read the atlas and the todo in full and name what each folded line
+    renders false — a rule, fired when attention is lowest. The
     semantic half of that drift (a new line contradicting an old one) cannot be detected by a
     machine at all. A file that only grows can. So this reports that a document was never pruned,
     never that it is wrong — hence WARN, never FAIL."""
@@ -1012,6 +1032,9 @@ def framing_documents(cfg, layout) -> list:
         if layout.node is None and path.relative_to(layout.framing).parts[0] == NODES_FOLDER:
             continue
         if any(path.match(pattern) for pattern in excluded):
+            continue
+        # A draft is checked once folded in: before that, it cites the tags it is about to open.
+        if path.relative_to(layout.framing).as_posix() in DRAFTS:
             continue
         documents.append(path)
     return documents
@@ -1937,6 +1960,7 @@ def main(argv) -> int:
     family = {}
     for cfg, lay, rep in scopes:
         check_handoff(cfg, lay, rep)
+        check_drafts(cfg, lay, rep)
         check_todo_closed(cfg, lay, rep)
         check_sizes(cfg, lay, rep)
         check_growth(cfg, lay, rep)

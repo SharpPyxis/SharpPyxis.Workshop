@@ -122,7 +122,7 @@ read, which is what keeps this list short.
 | Every session | |
 | --- | --- |
 | Opening | The two lines at the top of this page: the workshop, and the entry point. When the workshop has nodes and you know which one the work is in, name it too — *"we are working on Ledger today, in billing"*. It steers the reading; it does not narrow the perimeter |
-| Closing | *"Let's close the session."* The protocol then runs in order — the todo keeps only what is open, what closed leaves for its story or for the atlas, the handoff is written, the lint runs, one commit per repository touched, and you get the list of what is left to push |
+| Closing | *"Let's close the session."* The protocol then runs in order — the atlas and the todo are read in full and what the session drafted for them is folded in, the todo keeping only what is open, what closed leaving for its story or for the atlas; the handoff is written, the lint runs, one commit per repository touched, and you get the list of what is left to push |
 
 | When the case arises | |
 | --- | --- |

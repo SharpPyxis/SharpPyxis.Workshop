@@ -68,6 +68,11 @@ sessions on the same day to be numbered rather than spread over consecutive ones
 fixed part before the date is what a check matches on; the date and the optional `(N)` are free
 text.
 
+**Drafts — none left unfolded.** `tracking.md` § *Drafts*: during a session the atlas and the todo
+are written through `memories/atlas.draft.md` and `memories/todo.draft.md`, folded in at the close. A
+draft that is not empty is reported as a `WARN` — a commit in mid-session carries one. Drafts are not
+read as framing documents: they cite tags they are about to open.
+
 **Todo — nothing finished left in place.** A closed item leaves: notable ones become a line in
 the atlas, minor ones disappear. A todo crowded with closed items loses its steering value.
 
@@ -113,9 +118,9 @@ a real todo the day the check went into service:
 Neither is fixed mechanically, and that is consistent with what the check claims: a report someone
 reads tells these cases apart in a glance, which is cheaper than a rule that tries to.
 
-⚠ **What it stands in for.** `tracking.md` § *Closing a session*, step 3, asks the session to name
-what it renders false before writing. That is a rule, it fires when attention is lowest, and it
-loses against the concrete case like every rule read early. The semantic half of the drift — a new
+⚠ **What it stands in for.** `tracking.md` § *Closing a session*, step 1, has the session read the
+atlas and the todo in full and name what each folded line renders false. That is a rule, and it fires
+when attention is lowest. The semantic half of the drift — a new
 line that contradicts an old one — cannot be detected by a machine at all. **A file that only grows
 can.** This check is that half, and claiming more for it would be dishonest: it says a document was
 never pruned, never that it is wrong.

@@ -189,8 +189,9 @@ Cite a file by what it is — "the transverse SQL conventions" — and reserve p
 - **The scope of a commit stays honest**: if the working tree holds work of mixed origins, say so and
   propose a split.
 
-A commit and the framing documents it concerns are updated together and tell the same story; that is
-what lets the `git log` carry the factual record. `git.md` has the rest.
+A commit carries the update of the framing documents it concerns — during a session, their drafts
+(`tracking.md`) — and both tell the same story; that is what lets the `git log` carry the factual
+record. `git.md` has the rest.
 
 ## Robustness and fallback
 

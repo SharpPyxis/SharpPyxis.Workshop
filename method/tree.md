@@ -122,6 +122,9 @@ the node keeps, deletes it. It stays inside the framing, in the same commit, and
 a node for one sentence. ⚠ A line left in place to be read again is an item sitting where items do
 not belong, exactly as in `tracking.md` § *Work found for another workshop*.
 
+**The index changes slowly**: a card enters when a node is born and leaves when it closes; its state
+and version move a few times in between.
+
 **Nodes are declared, never discovered.** The framing's `lint.toml` lists them, and the checks hold
 three things in step: the declaration, the index, and the folders on disk. A folder nobody declared,
 a card no folder answers, a declared node with no card — each is a failure, so the index cannot fall
@@ -154,8 +157,9 @@ which nodes the last session touched; it does not say where the next one goes. T
 down, and it loses to the concrete sentence exactly as the rule above it does.
 
 **The budget** is the root's: the map, the instance's unconditional files, and the root's framing
-documents, index included. A node is measured file by file against the same thresholds, so that
-opening one stays affordable; the lint says what the heaviest costs, as information.
+documents, index included. A node is measured file by file against the same thresholds, under the same
+keys, so that opening one stays affordable; a node that has measured its own MAY override them. The
+lint says what the heaviest node costs, as information.
 
 ## Writing: the root, and the nodes opened
 
@@ -165,8 +169,14 @@ open — except a line deposited in the index, above.
 **Two handoffs record the same work.** The root's entry lists the nodes the session touched. Each
 node touched gets an entry of its own, saying what was done there. ⚠ A session that opens that node
 later must not learn from the `git log` what the root changed under it: the history is the factual
-record, and the handoff is what lets it stay unread. At the close, the cards of the nodes touched are
-re-read against what the session did — `tracking.md` § *Closing a session*.
+record, and the handoff is what lets it stay unread.
+
+**At the close**, steps 1 and 2 of `tracking.md` § *Closing a session* apply to the root and to every
+node opened, each with its own drafts, and the lint of step 3 runs once, from the root, over all of
+them. Step 1 takes one more file: **re-read the cards of the nodes touched** in `nodes.md` and name what the session made false in
+them — a state that moved, a version published, something the node owns that changed, a trigger that no
+longer names the work it would now receive. A card is read at every start and written at a node's birth;
+without this pass it is never corrected.
 
 ## Citing across nodes
 
@@ -224,3 +234,8 @@ Measured: some 230 citations requalified over one split into six nodes. Three ha
   birth makes it false, and it is then rewritten in the same commit as the citations themselves.
 
 For a bare tag that lives in another node, the lint says the qualified form to write.
+
+⚠ **A split is a moment to measure again.** The root's thresholds were measured on a framing that has
+just lost most of its content: kept as they are, they bound neither the root nor a node, which inherits
+them. Recompute the root's by their formulas (`tracking.md` § *Sizes*) once the split is done, the
+budget included; a node's, the day it has content worth measuring.

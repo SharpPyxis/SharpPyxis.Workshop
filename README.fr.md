@@ -126,7 +126,7 @@ déclenche parce qu'une condition de lecture a été lue, et c'est ce qui garde 
 | À chaque session | |
 | --- | --- |
 | Ouverture | Les deux lignes en haut de cette page : l'atelier et le point d'entrée. Si l'atelier a des nœuds et que vous savez dans lequel se trouve le travail, nommez-le aussi — « on travaille sur Ledger aujourd'hui, dans billing ». Cela oriente la lecture ; cela ne réduit pas le périmètre |
-| Clôture | « On clôture la session. » Le protocole se déroule alors dans l'ordre : le todo ne garde que ce qui est ouvert, ce qui a fermé part vers son récit ou vers l'atlas, le fichier de reprise est écrit, le lint passe, un commit part par dépôt touché, et vous recevez la liste de ce qui reste à pousser |
+| Clôture | « On clôture la session. » Le protocole se déroule alors dans l'ordre : l'atlas et le todo sont relus en entier et ce que la session a préparé pour eux y est versé, le todo ne gardant que ce qui est ouvert, ce qui a fermé partant vers son récit ou vers l'atlas ; le fichier de reprise est écrit, le lint passe, un commit part par dépôt touché, et vous recevez la liste de ce qui reste à pousser |
 
 | Quand le cas se présente | |
 | --- | --- |
