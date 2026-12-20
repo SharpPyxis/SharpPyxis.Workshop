@@ -448,6 +448,10 @@ and it is a `WARN`, never a skip.
 no file drifted back to the other convention on disk, a tracking remote, and the count of
 commits not yet pushed. ⚠ A commit that is never pushed protects nothing.
 
+⚠ **A file whose attributes declare `eol=crlf` has not drifted**: git writes it CRLF at checkout, on
+request — a `.cmd` script, which cmd.exe wants that way. Only CRLF that no attribute asks for is
+drift; counting the other turns the check into a `WARN` on every run, which nobody reads.
+
 ⚠ **The meta level is checked too, for line endings only**, when it is a repository. It belongs to
 no workshop, so no workshop declares it, and it is the one surface every session reads: its files
 were measured CRLF on disk for five weeks, git silent throughout since it normalises at staging.

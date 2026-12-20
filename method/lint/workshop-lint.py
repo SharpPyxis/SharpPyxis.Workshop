@@ -1707,12 +1707,20 @@ def git(repository: Path, *args):
     return done
 
 
+def drifted_to_crlf(line: str) -> bool:
+    """One line of `git ls-files --eol`: CRLF on disk that no attribute asks for. A file declared
+    `eol=crlf` — a .cmd script, which cmd.exe wants that way — is CRLF because git wrote it so at
+    checkout; counting it would raise a WARN on every run over a state the repository chose."""
+    info = line.partition("\t")[0]
+    return "w/crlf" in info.split() and "eol=crlf" not in info
+
+
 def report_crlf_drift(path: Path, label: str, report) -> None:
     """Tracked files whose working copy is CRLF. Git normalises at staging, so `git status` and
     `git diff` stay silent about it — the disk has to be read."""
     done = git(path, "ls-files", "--eol")
     if done and done.returncode == 0:
-        drifted = len([l for l in done.stdout.splitlines() if re.search(r"\sw/crlf\s", l)])
+        drifted = len([l for l in done.stdout.splitlines() if drifted_to_crlf(l)])
         if drifted == 0:
             report("OK", "%s: no file drifted to CRLF on disk" % label)
         else:
