@@ -7,6 +7,73 @@ This file ships inside the archive, which is the point: a copy has no git histor
 
 ---
 
+## 0.11.0 — a start-up load halved, and the atlas written through drafts
+
+**Updating from `0.10.0`**: copy the new `method/` over yours. Your instance may need two small edits,
+and the lint names both. The method now fixes the identity file's name: if yours is not `profile.md`,
+rename it — the lint fails without one. The index declares only your own files: a line for
+`profile.md`, `index.md`, `messages/` or `backup.toml` draws a `WARN`, and can go. An `instance_files`
+key left in a `lint.toml` is ignored, and can go too. Nothing in a framing has to change; a workshop
+with nodes keeps its own words.
+
+⚠ **The point of this version is the start-up load.** The map and the instance's two files are read at
+every start, by every workshop, and no workshop can prune them. On the author's root they came to
+35 451 characters — more than half of one workshop's start-up reading, once its own framing had been
+reconciled. They now come to 18 914:
+
+- **the map**, 20 356 → 11 123, rewritten as rules in RFC 2119 terms, without the history of how each
+  was decided — that lives in the git history. This half ships with the version;
+- **the instance**, 15 095 → 7 791, pruned by its owner against two rules this version adds: the index
+  declares only the owner's files, and a file read at every start states rules, not their history
+  (`corpus.md`). This half is yours to take: hold your instance against the same rules.
+
+Off the start-up path, `tracking.md`, read at almost every close, goes from 34 530 to 17 338.
+
+### Added
+
+- **Drafts** (`tracking.md` § *Drafts*): during a session the atlas and the todo are not written
+  directly, but through `memories/atlas.draft.md` and `memories/todo.draft.md`, written as they would
+  read in the document. The close opens by reading both documents in full and folding the drafts in,
+  naming for each line what it renders wrong, superseded or redundant — *none* is a valid answer, not a
+  valid silence. A line written when it seemed useful was an insertion against a memory of the
+  document; folded in after a full reading, it is a confrontation. The drafts are committed with the
+  rest, so a cut session loses nothing, and a draft present at start-up means the previous session was
+  cut. The lint reports a draft waiting, as a `WARN`, and does not read drafts as framing documents.
+  In a workshop with nodes, one pair per scope (`tree.md`).
+- **A stop at start-up**: step 5 of the reading order checks that the workshop the request names is
+  among the folders given to the agent. If it is not, the agent says so and waits — what it would do
+  there, the developer does not see, and cannot push from the editor.
+- **`corpus.md` § *A file read at every start***: an index line says when a file is read, never what it
+  holds, and a file read at every start states rules, not their history. Its trigger now covers
+  writing in the map, the instance's index or its identity file — an existing instance can be held
+  against it.
+- **The readme in French**, `README.fr.md`, rewritten rather than translated; a language line at the
+  top of each points to the other. `method/`, `sample/` and this changelog stay in English.
+
+### Changed
+
+- **The map**, `organization.md`, rewritten as rules. The layout is an EBNF grammar instead of a
+  drawing: what is required, optional or repeated. The names that form the instance's structure are
+  fixed there — `profile.md`, `index.md`, `messages/`, `backup.toml`; the onboarding no longer asks
+  for the identity file's name, and the installer no longer asks you to declare it.
+- **The backup is offered at the close, not at the start** — step 5 of `tracking.md` § *Closing a
+  session*, when the instance declares none; the `0.10.0` entry above said the first session after the
+  update offered it. The close has five steps: the former third, naming what the session renders
+  wrong, is absorbed into the first.
+- **"Root" names only the folder holding the meta level and the workshops.** In a workshop with nodes,
+  `_workspace/` minus its nodes is the **trunk**, a new line of the map's vocabulary. The `:[TAG]`
+  syntax, the `root_files` key and the backup's `root` key are unchanged; the lint's "framing root"
+  becomes "framing folder".
+- **`tracking.md`, `tree.md`, `corpus.md`, `git.md`, `memory.md`** rewritten in the map's style; every
+  example that teaches how to apply a rule is kept, and the headings cited elsewhere are unchanged.
+  What holds only for nodes moves from `tracking.md` to `tree.md`.
+
+### Fixed
+
+- **The lint counted as drift a CRLF the repository asks for.** A file declared `eol=crlf` — a `.cmd`
+  script, which cmd.exe wants that way — is CRLF on disk because git wrote it so at checkout, and drew
+  a `WARN` on every run. Only CRLF that no attribute asks for is reported now.
+
 ## 0.10.0 — nodes, and the recovery backup
 
 **Updating from `0.9.0`**: copy the new `method/` over yours. A workshop without nodes changes nothing
